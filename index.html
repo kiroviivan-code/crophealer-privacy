@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — CropHealer</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1f2937; }
+    h1, h2 { color: #14532d; }
+    hr { margin: 40px 0; border: 0; border-top: 1px solid #d1d5db; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy — CropHealer</h1>
+  <p><strong>Effective Date:</strong> December 15, 2026<br>
+  <strong>Application Package:</strong> com.kirov.crophealer<br>
+  <strong>Developer:</strong> Ivan Kirov</p>
+
+  <h2>1. Overview</h2>
+  <p>CropHealer is an offline-first plant species and disease recognition application. We do not require user accounts and do not collect names, email addresses, phone numbers, or precise location data.</p>
+
+  <h2>2. Camera and Local Image Processing</h2>
+  <p>The app requests access to your device camera and photo gallery solely to capture or select leaf images for botanical classification. All neural network inference runs locally on your device. Photos are not uploaded automatically.</p>
+
+  <h2>3. Optional Diagnostic Feedback</h2>
+  <p>Data is transmitted to our cloud database (Google Cloud Firestore) only when you explicitly tap the feedback buttons ("Yes" or "No" on a diagnosis result, or submit text feedback). When submitted, the app transmits:</p>
+  <ul>
+    <li>Anonymous technical diagnostics (predicted and corrected plant/condition labels, confidence scores, inference latency, selected language, device model, and Android OS version).</li>
+    <li>A resized, anonymized 384×384 pixel JPEG crop of the scanned leaf (without EXIF GPS metadata) used exclusively to improve plant disease recognition accuracy.</li>
+  </ul>
+
+  <h2>4. Data Security and Retention</h2>
+  <p>All optional telemetry is encrypted in transit via HTTPS/TLS and stored securely in Google Cloud Firestore with strict write-only access rules. Because submissions are anonymous and not linked to user accounts, individual records cannot be tied back to a specific person.</p>
+
+  <h2>5. Contact</h2>
+  <p>For privacy inquiries, contact the developer via the support email listed on the Google Play Store page.</p>
+
+  <hr>
+
+  <h1>Политика за поверителност — CropHealer</h1>
+  <p><strong>Дата на влизане в сила:</strong> 15 декември 2026 г.<br>
+  <strong>Идентификатор на пакета:</strong> com.kirov.crophealer<br>
+  <strong>Разработчик:</strong> Иван Киров</p>
+
+  <h2>1. Обща информация</h2>
+  <p>CropHealer е приложение за разпознаване на растителни видове и болести с локална обработка на данните. Приложението не изисква регистрация и не събира имена, имейл адреси, телефонни номера или GPS местоположение.</p>
+
+  <h2>2. Камера и локална обработка на изображения</h2>
+  <p>Достъпът до камерата и галерията се използва единствено за заснемане или избор на снимка на листо за анализ. Изчисленията на невронните мрежи се извършват изцяло локално на устройството. Снимките не се изпращат автоматично към външни сървъри.</p>
+
+  <h2>3. Доброволна диагностична обратна връзка</h2>
+  <p>Данни се изпращат към Google Cloud Firestore само когато изрично натиснете бутон за обратна връзка („Да“ или „Не“ след диагноза, или изпратите предложение). В този случай се предават:</p>
+  <ul>
+    <li>Анонимизирани диагностични метаданни (разпознат и коригиран вид/болест, вероятности, време за обработка, избран език, модел на устройството и версия на Android).</li>
+    <li>Оразмерена до 384×384 пиксела анонимизирана JPEG изрезка от листото (без EXIF метаданни за местоположение), използвана единствено за подобряване на точността на моделите.</li>
+  </ul>
+
+  <h2>4. Сигурност на данните</h2>
+  <p>Всички данни при обратна връзка се криптират при пренос чрез HTTPS/TLS и се съхраняват в Google Cloud Firestore при строги правила за сигурност без публичен достъп за четене.</p>
+</body>
+</html>
