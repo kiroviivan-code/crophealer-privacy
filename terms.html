@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CropHealer — Terms of Use</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #121212;
+      --card: #1e1e1e;
+      --text: #e6e6e6;
+      --muted: #a8a8a8;
+      --accent: #66bb6a;
+      --border: #333333;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8f6;
+        --card: #ffffff;
+        --text: #1c1f1c;
+        --muted: #556055;
+        --accent: #2e7d32;
+        --border: #d8e0d8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lang-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .lang-block { display: none; }
+    .lang-block.active { display: block; }
+    h1 { margin-top: 0; font-size: 24px; }
+    h2 { margin-top: 22px; font-size: 17px; color: var(--accent); }
+    p, li { font-size: 15px; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    a { color: var(--accent); }
+    ul { padding-left: 22px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="lang-bar" aria-label="Language selector">
+      <button type="button" class="lang-btn active" data-target="en">English</button>
+      <button type="button" class="lang-btn" data-target="bg">Български</button>
+      <button type="button" class="lang-btn" data-target="es">Español</button>
+      <button type="button" class="lang-btn" data-target="zh">中文</button>
+      <button type="button" class="lang-btn" data-target="sa">संस्कृतम्</button>
+    </nav>
+
+    <!-- ENGLISH -->
+    <section class="lang-block active" data-lang="en" lang="en">
+      <h1>Terms of Use — CropHealer</h1>
+      <p class="meta">Effective date: December 17, 2026 &bull; App ID: <code>com.kirov.crophealer</code> &bull; Developer: Ivan Kirov (Bulgaria, EU) &bull; Contact: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+
+      <h2>1. Acceptance of Terms</h2>
+      <p>By downloading, installing, or using CropHealer (the “App”), you agree to these Terms of Use, acknowledge our <a href="https://kiroviivan-code.github.io/crophealer-privacy/">Privacy Policy</a>, and accept the <a href="disclaimer.html">AI &amp; Safety Disclaimer</a>. If you do not agree, do not use the App’s scanning or history features.</p>
+
+      <h2>2. Description of Service</h2>
+      <p>CropHealer uses on-device machine learning models (a bundled standard 224px model and an optional high-precision 384px model downloadable on demand via Google Play Asset Delivery) to classify plant leaf images and display general plant care and disease-reference information. Core scanning works offline on your device without creating a user account.</p>
+      <p>In version 1.0.0, both models are provided free of charge without advertisements or paid subscriptions. By default, devices with at least 6 GB of RAM are offered the 384px model after explicit download confirmation; on devices with less than 6 GB of RAM, choosing the 384px model displays a warning and proceeds at your own discretion.</p>
+
+      <h2>3. License &amp; Acceptable Use</h2>
+      <p>You are granted a limited, non-exclusive, non-transferable, revocable license to use the App for lawful personal or professional reference. You may not reverse engineer, redistribute, extract the embedded models or datasets, bypass technical restrictions, or submit unlawful, offensive, or unrelated images via feedback forms.</p>
+
+      <h2>4. Local Data &amp; Optional Feedback (Data Flywheel)</h2>
+      <p>Scan images and history are stored locally on your device. Optional 7-day reminders run locally when enabled. Uploading diagnostic feedback metadata and a cropped 384&times;384 JPEG image (re-encoded without EXIF metadata) to Google Firebase Firestore for model improvement happens <strong>only</strong> if you explicitly opt in to the optional Data Flywheel consent. You may withdraw that consent at any time in the Profile screen without affecting local scanning or scan history. Free-text app improvement or missing-plant feedback is sent only when you tap Send.</p>
+
+      <h2>5. Future Advertisements &amp; Subscriptions</h2>
+      <p>Future versions of the App may offer a free ad-supported tier (including rewarded ads) and optional paid Pro subscriptions. Where ads are displayed in the EEA/UK, consent will be managed through Google’s certified consent dialog (UMP). Where paid subscriptions are offered, billing, auto-renewal, cancellation, and refunds will be processed exclusively by Google Play according to Google Play’s Terms of Service.</p>
+
+      <h2>6. No Professional Advice &amp; Liability</h2>
+      <p>Predictions are automated estimates and may be inaccurate. Always read the <a href="disclaimer.html">AI &amp; Safety Disclaimer</a> before taking any action involving pesticides, fungicides, or plant consumption. To the maximum extent permitted by applicable law, the App is provided “as is” without warranties of uninterrupted availability or diagnostic accuracy, and the developer is not liable for indirect losses, crop damage, or improper chemical application. Nothing in these Terms excludes liability or statutory rights that cannot be excluded under mandatory EU or Bulgarian consumer protection law.</p>
+
+      <h2>7. Intellectual Property</h2>
+      <p>The App’s code, interface, localization files, compiled models, and curated reference content remain the property of Ivan Kirov or their respective licensors.</p>
+
+      <h2>8. Changes, Withdrawal &amp; Termination</h2>
+      <p>We may update these Terms as features evolve; significant updates will increment the terms version and ask for renewed acceptance inside the App. You may review these documents and withdraw your acceptance of the Terms of Use and AI &amp; Safety Disclaimer at any time in the Profile screen. If you withdraw acceptance, camera scanning and scan history are disabled until you accept again, while the main dashboard, Profile screen (to review documents or re-accept), and the reference list remain accessible. You may also stop using the App at any time by uninstalling it.</p>
+
+      <h2>9. Governing Law &amp; Language</h2>
+      <p>These Terms are governed by the laws of the Republic of Bulgaria and applicable EU law, without prejudice to mandatory consumer protections in your country of residence. In the event of any discrepancy between translations, the English version prevails unless mandatory local law requires otherwise.</p>
+
+      <h2>10. Contact</h2>
+      <p>Questions or GDPR requests: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a>.</p>
+    </section>
+
+    <!-- BULGARIAN -->
+    <section class="lang-block" data-lang="bg" lang="bg">
+      <h1>Условия за ползване — CropHealer</h1>
+      <p class="meta">В сила от: 17 декември 2026 г. &bull; App ID: <code>com.kirov.crophealer</code> &bull; Разработчик: Иван Киров (България, ЕС) &bull; Контакт: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+
+      <h2>1. Приемане на условията</h2>
+      <p>С изтеглянето, инсталирането или използването на CropHealer („Приложението“) приемате настоящите Условия за ползване, потвърждавате, че сте се запознали с <a href="https://kiroviivan-code.github.io/crophealer-privacy/">Политиката за поверителност</a>, и приемате <a href="disclaimer.html?lang=bg">Отказ от отговорност (AI и безопасност)</a>. Ако не сте съгласни, не използвайте функциите за сканиране и история на Приложението.</p>
+
+      <h2>2. Описание на услугата</h2>
+      <p>CropHealer използва локални модели за машинно обучение на устройството (вграден стандартен 224px модел и опционален 384px модел с висока точност, достъпен при поискване чрез Google Play Asset Delivery), за да анализира снимки на растителни листа и да показва общи грижи и справочна информация за болести. Основното сканиране работи офлайн без регистрация на акаунт.</p>
+      <p>Във версия 1.0.0 и двата модела са достъпни безплатно, без реклами и без платени абонаменти. По подразбиране на устройства с поне 6 GB RAM се предлага моделът 384px след изрично потвърждение за изтегляне; на устройства с под 6 GB RAM изборът на 384px показва предупреждение и се извършва на отговорност на потребителя.</p>
+
+      <h2>3. Лиценз и допустима употреба</h2>
+      <p>Предоставя ви се ограничен, неизключителен, непрехвърляем и отменяем лиценз за законно лично или професионално справочно ползване. Нямате право да декомпилирате Приложението, да извличате или разпространявате вградените модели и масиви от данни, да заобикаляте технически ограничения или да изпращате незаконно или несвързано съдържание чрез формите за обратна връзка.</p>
+
+      <h2>4. Локални данни и доброволна обратна връзка (Data Flywheel)</h2>
+      <p>Снимките и историята се съхраняват локално на устройството ви. По желание локалните 7-дневни напомняния работят само на телефона. Изпращането на диагностични метаданни и преоразмерено 384&times;384 JPEG изображение (прекодирано без EXIF метаданни) към Google Firebase Firestore за подобряване на модела се извършва <strong>единствено</strong> при изрично доброволно съгласие (Data Flywheel). Можете да го оттеглите по всяко време от екрана „Профил“, без това да ограничава локалното сканиране и историята. Свободен текст за обратна връзка или липсващо растение се изпраща само при изрично натискане на „Изпрати“.</p>
+
+      <h2>5. Бъдещи реклами и абонаменти</h2>
+      <p>Бъдещи версии на Приложението могат да предлагат безплатен режим с реклами (включително реклами с награда) и опционален платен Pro абонамент. Когато в ЕИП и Обединеното кралство се показват реклами, съгласието ще се управлява чрез сертифициран диалог на Google (UMP). Когато се предлагат платени абонаменти, плащанията, автоматичното подновяване, отказът и възстановяването на суми ще се извършват изключително от Google Play съгласно техните условия.</p>
+
+      <h2>6. Липса на професионална консултация и отговорност</h2>
+      <p>Резултатите са автоматизирани оценки и могат да бъдат неточни. Задължително прочетете <a href="disclaimer.html?lang=bg">Отказа от отговорност</a> преди прилагане на препарати или консумация на растения. До максималната степен, позволена от закона, Приложението се предоставя „както е“ без гаранции за непрекъсната работа или точност на диагнозите. Нищо в настоящите Условия не ограничава императивни права на потребителите по българското или европейското законодателство.</p>
+
+      <h2>7. Интелектуална собственост</h2>
+      <p>Кодът, интерфейсът, преводите, моделите и справочното съдържание остават собственост на Иван Киров или съответните лицензодатели.</p>
+
+      <h2>8. Промени, оттегляне на съгласие и прекратяване</h2>
+      <p>Можем да актуализираме Условията при промяна на функционалността; при съществени промени версията им се увеличава и ще бъде поискано повторно приемане в Приложението. Можете да преглеждате тези документи и да оттеглите приемането на Условията за ползване и Отказа от отговорност по всяко време от екрана „Профил“. При оттегляне функциите за сканиране с камера и история на сканиранията се заключват до повторно приемане, докато началният екран, профилът (за преглед на документите или повторно приемане) и справочният списък остават достъпни. Можете да прекратите ползването по всяко време чрез деинсталиране.</p>
+
+      <h2>9. Приложимо право и език</h2>
+      <p>Приложимо е правото на Република България и европейското право, без да се засяга императивната защита на потребителите в страната ви на пребиваване. При разминаване между езиковите версии предимство има английският текст, освен ако императивна местна норма не изисква друго.</p>
+
+      <h2>10. Контакт</h2>
+      <p>Въпроси и искания по GDPR: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a>.</p>
+    </section>
+
+    <!-- SPANISH -->
+    <section class="lang-block" data-lang="es" lang="es">
+      <h1>Términos de Uso — CropHealer</h1>
+      <p class="meta">Vigente desde: 17 de diciembre de 2026 &bull; App ID: <code>com.kirov.crophealer</code> &bull; Desarrollador: Ivan Kirov (Bulgaria, UE) &bull; Contacto: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+
+      <h2>1. Aceptación de los Términos</h2>
+      <p>Al descargar, instalar o usar CropHealer (la “Aplicación”), usted acepta estos Términos de Uso, reconoce nuestra <a href="https://kiroviivan-code.github.io/crophealer-privacy/">Política de Privacidad</a> y acepta el <a href="disclaimer.html?lang=es">Aviso Legal de IA y Seguridad</a>. Si no está de acuerdo, no utilice las funciones de escaneo ni historial.</p>
+
+      <h2>2. Descripción del Servicio</h2>
+      <p>CropHealer utiliza modelos de aprendizaje automático locales en el dispositivo (un modelo estándar de 224px integrado y un modelo opcional de alta precisión de 384px descargable bajo demanda mediante Google Play Asset Delivery) para clasificar imágenes de hojas y mostrar información orientativa sobre cuidados y enfermedades. El escaneo principal funciona sin conexión y sin necesidad de cuenta.</p>
+      <p>En la versión 1.0.0, ambos modelos están disponibles de forma gratuita, sin anuncios ni suscripciones de pago. Por defecto, en dispositivos con al menos 6 GB de RAM se ofrece el modelo de 384px tras confirmar expresamente la descarga; en dispositivos con menos de 6 GB de RAM, elegir 384px muestra una advertencia y queda bajo responsabilidad del usuario.</p>
+
+      <h2>3. Licencia y Uso Aceptable</h2>
+      <p>Se le otorga una licencia limitada, no exclusiva, intransferible y revocable para uso personal o profesional de referencia conforme a la ley. No está permitido realizar ingeniería inversa, extraer o redistribuir los modelos o datos integrados, eludir restricciones técnicas ni enviar contenido ilegal o ajeno mediante los formularios de comentarios.</p>
+
+      <h2>4. Datos Locales y Comentarios Opcionales (Data Flywheel)</h2>
+      <p>Las fotos y el historial se almacenan localmente en su dispositivo. Los recordatorios opcionales de 7 días funcionan localmente. El envío de metadatos de diagnóstico y un recorte JPEG de 384&times;384 (recodificado sin metadatos EXIF) a Google Firebase Firestore para mejorar el modelo solo ocurre si otorga su consentimiento expreso e independiente (Data Flywheel), revocable en cualquier momento en la pantalla de Perfil sin afectar el escaneo local ni el historial. Los textos libres de comentarios solo se envían al pulsar Enviar.</p>
+
+      <h2>5. Futuros Anuncios y Suscripciones</h2>
+      <p>Futuras versiones podrán ofrecer un nivel gratuito con anuncios (incluidos anuncios con recompensa) y suscripciones Pro opcionales. Cuando se muestren anuncios en el EEE y el Reino Unido, el consentimiento se gestionará mediante el diálogo certificado de Google (UMP). La facturación, renovación automática, cancelación y reembolsos se gestionarán exclusivamente a través de Google Play.</p>
+
+      <h2>6. Ausencia de Asesoramiento Profesional y Responsabilidad</h2>
+      <p>Las predicciones son estimaciones automatizadas que pueden ser incorrectas. Lea el <a href="disclaimer.html?lang=es">Aviso Legal de IA y Seguridad</a> antes de aplicar productos químicos o consumir plantas. En la medida máxima permitida por la ley, la Aplicación se proporciona “tal cual”, sin garantías de precisión o disponibilidad continua, sin afectar derechos imperativos del consumidor según la normativa de la UE o de Bulgaria.</p>
+
+      <h2>7. Propiedad Intelectual</h2>
+      <p>El código, interfaz, traducciones, modelos y contenidos de referencia pertenecen a Ivan Kirov o sus respectivos licenciantes.</p>
+
+      <h2>8. Cambios, Retirada y Terminación</h2>
+      <p>Podemos actualizar estos Términos cuando evolucionen las funciones; los cambios relevantes solicitarán una nueva aceptación en la Aplicación. Puede consultar estos documentos y retirar su aceptación de los Términos de Uso y del Aviso Legal en cualquier momento desde la pantalla de Perfil. Si la retira, el escaneo con cámara y el historial se bloquearán hasta que vuelva a aceptarlos, mientras que la pantalla principal, el Perfil (para revisar documentos o volver a aceptar) y la lista de referencia seguirán accesibles. Puede dejar de usar la Aplicación desinstalándola en cualquier momento.</p>
+
+      <h2>9. Ley Aplicable e Idioma</h2>
+      <p>Estos Términos se rigen por las leyes de la República de Bulgaria y el Derecho de la UE aplicable, sin perjuicio de la protección imperativa del consumidor en su país. En caso de discrepancia entre traducciones, prevalecerá la versión en inglés salvo norma imperativa en contrario.</p>
+
+      <h2>10. Contacto</h2>
+      <p>Consultas o solicitudes RGPD: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a>.</p>
+    </section>
+
+    <!-- CHINESE (SIMPLIFIED) -->
+    <section class="lang-block" data-lang="zh" lang="zh-Hans">
+      <h1>使用条款 — CropHealer</h1>
+      <p class="meta">生效日期：2026年12月17日 &bull; App ID：<code>com.kirov.crophealer</code> &bull; 开发者：Ivan Kirov（保加利亚，欧盟） &bull; 联系方式：<a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+
+      <h2>1. 条款接受</h2>
+      <p>下载、安装或使用 CropHealer（“本应用”）即表示您同意本使用条款，知悉我们的<a href="https://kiroviivan-code.github.io/crophealer-privacy/">隐私政策</a>，并接受<a href="disclaimer.html?lang=zh">AI 与安全免责声明</a>。如不同意，请勿使用扫描与历史记录功能。</p>
+
+      <h2>2. 服务说明</h2>
+      <p>CropHealer 使用设备端本地机器学习模型（内置 224px 标准模型，以及可通过 Google Play Asset Delivery 按需下载的 384px 高精度模型）对植物叶片照片进行分类，并提供一般养护与病害参考信息。核心识别功能可离线运行，无需注册账户。</p>
+      <p>在 1.0.0 版本中，两个模型均免费提供，不含广告或付费订阅。默认情况下，内存达到或超过 6 GB 的设备会在您明确确认下载后提供 384px 模型；内存低于 6 GB 的设备在选择 384px 模型时会显示警告，是否继续由您自行承担风险。</p>
+
+      <h2>3. 许可与合理使用</h2>
+      <p>我们授予您有限的、非排他性的、不可转让且可撤销的许可，用于合法的个人或专业参考用途。您不得逆向工程、提取或再分发内置模型与数据集，不得绕过技术限制，也不得通过反馈表单提交违法或无关内容。</p>
+
+      <h2>4. 本地数据与可选反馈（Data Flywheel）</h2>
+      <p>扫描图片和历史记录仅保存在您的设备本地。可选的 7 天复查提醒在本地运行。仅当您明确勾选同意 Data Flywheel 选项后，诊断元数据以及经过重新编码（不含 EXIF 元数据）的 384&times;384 JPEG 裁剪图才会上传至 Google Firebase Firestore 用于模型改进；您可随时在“个人资料”页面撤回该同意，且不会影响本地扫描或历史记录。文本反馈或缺失植物提交仅在您点击“发送”时上传。</p>
+
+      <h2>5. 未来广告与订阅</h2>
+      <p>未来版本可能提供含广告的免费模式（含激励视频广告）以及可选的 Pro 付费订阅。在欧洲经济区和英国展示广告时，广告同意将通过 Google 认证的同意弹窗（UMP）管理。如提供付费订阅，计费、自动续订、取消及退款均完全由 Google Play 处理。</p>
+
+      <h2>6. 非专业建议与责任限制</h2>
+      <p>识别结果仅为自动化参考估算，可能存在误差。在使用农药、杀菌剂或食用植物前，请务必阅读<a href="disclaimer.html?lang=zh">AI 与安全免责声明</a>。在法律允许的最大范围内，本应用按“现状”提供，不作持续可用性或诊断准确性保证。本条款不排除欧盟或保加利亚强制性消费者保护法规定的权利。</p>
+
+      <h2>7. 知识产权</h2>
+      <p>本应用的代码、界面、多语言文件、模型及参考资料归 Ivan Kirov 或相应许可方所有。</p>
+
+      <h2>8. 条款变更、撤回同意与终止</h2>
+      <p>我们可能随功能更新修订本条款；重大更新将在应用内提高条款版本并请求重新确认。您可随时在“个人资料”页面查阅这些文件并撤回对使用条款及免责声明的接受。撤回后，相机扫描和历史记录功能将被锁定，直至重新接受；主页、个人资料页面（用于查阅文件或重新接受）以及参考列表仍可访问。您可随时通过卸载停止使用本应用。</p>
+
+      <h2>9. 适用法律与语言</h2>
+      <p>本条款受保加利亚共和国及适用欧盟法律管辖，但不影响您所在国强制性消费者保护规定。各语言版本如有冲突，除非强制性当地法律另有规定，均以英文版本为准。</p>
+
+      <h2>10. 联系方式</h2>
+      <p>问题咨询或 GDPR 数据请求：<a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a>。</p>
+    </section>
+
+    <!-- SANSKRIT -->
+    <section class="lang-block" data-lang="sa" lang="sa">
+      <h1>उपयोगनियमाः — CropHealer</h1>
+      <p class="meta">प्रवर्तनतिथिः: १७ दिसम्बर २०२६ &bull; App ID: <code>com.kirov.crophealer</code> &bull; निर्माता: Ivan Kirov (बल्गेरिया, यूरोपीयसङ्घः) &bull; सम्पर्कः: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+
+      <h2>१. नियमस्वीकृतिः</h2>
+      <p>CropHealer (“प्रयोगः”) इत्येतत् संस्थाप्य उपयुज्य वा भवान् एतान् उपयोगनियमान् स्वीकरोति, <a href="https://kiroviivan-code.github.io/crophealer-privacy/">गोपनीयतानीतिं</a> जानाति, तथा <a href="disclaimer.html?lang=sa">कृत्रिमबुद्धि-सुरक्षा-अस्वीकरणं</a> च स्वीकरोति। यदि न सहमतः, तर्हि परीक्षणम् इतिहासं च मा उपयुङ्क्तु।</p>
+
+      <h2>२. सेवाविवरणम्</h2>
+      <p>एषः प्रयोगः यन्त्रस्थापितैः यन्त्रशिक्षणप्रतिरूपैः (अन्तर्निर्मितेन 224px मानकप्रतिरूपेण तथा Google Play Asset Delivery द्वारा ऐच्छिकेन 384px उच्चसूक्ष्मप्रतिरूपेण च) पर्णचित्राणां परीक्षणं कृत्वा सामान्यपोषण-रोगसन्दर्भसूचनां दर्शयति। मुख्यं परीक्षणम् अन्तर्जालं विना खातानिर्माणं विना च चलति।</p>
+      <p>१.०.० संस्करणे उभे अपि प्रतिरूपे विज्ञापनं शुल्कं वा विना निःशुल्कं लभ्येते। ६ GB वा अधिक-RAM-युक्तेषु यन्त्रेषु स्पष्टपुष्टेः अनन्तरं 384px प्रतिरूपं प्रदीयते; ६ GB इत्यस्मात् न्यून-RAM-युक्तेषु यन्त्रेषु चयनं चेतावनीयुक्तं स्वकीये दायित्वे च भवति।</p>
+
+      <h2>३. अनुज्ञा उचितोपयोगश्च</h2>
+      <p>वैधाय व्यक्तिगत-व्यावसायिकसन्दर्भोपयोगाय सीमिता अबाधिता अनुज्ञा दत्ता अस्ति। प्रतिरूपाणां विसंयोजनं, पुनर्विभागः, तकनीकीप्रतिबन्धोल्लंघनम्, अवैधसन्देशप्रेषणं वा निषिद्धम्।</p>
+
+      <h2>४. स्थानीयदत्तांशः ऐच्छिकप्रतिपुष्टिश्च (Data Flywheel)</h2>
+      <p>चित्राणि इतिहासश्च भवतः यन्त्रे एव स्थितानि भवन्ति। ऐच्छिकं सप्तदिवसीयस्मरणं स्थानीयतया चलति। केवलं Data Flywheel इत्यस्य स्पष्टस्वैच्छिकसहमत्या एव निदानविवरणानि EXIF-रहितानि 384&times;384 JPEG चित्राणि च प्रतिरूपसुधारणाय Google Firebase Firestore मध्ये प्रेष्यन्ते। प्रोफाइल्-पृष्ठे स्थानीयपरीक्षणम् इतिहासं वा अबाधमानः भवान् कदापि सहमतिं प्रत्याहर्तुं शक्नोति। लिखितप्रतिपुष्टिः केवलं प्रेषणबटनदबावे प्रेष्यते।</p>
+
+      <h2>५. भविष्यद्-विज्ञापनानि सदस्यताश्च</h2>
+      <p>प्रयोगस्य भविष्यत्संस्करणेषु विज्ञापनयुक्तं निःशुल्कं स्वरूपम् ऐच्छिकी Pro सदस्यता च भवितुम् अर्हति। यूरोपीयक्षेत्रे विज्ञापनसहमतिः Google UMP माध्यमेन प्रबध्यते। शुल्कग्रहणं, नवीनीकरणं, निरसनं, धनप्रत्यर्पणं च Google Play माध्यमेन एव क्रियते।</p>
+
+      <h2>६. व्यवसायिकपरामर्शाभावः दायित्वसीमा च</h2>
+      <p>परिणामाः स्वचालितानि अनुमानानि सन्ति अतः अशुद्धाः भवितुम् अर्हन्ति। रसायनानां प्रयोगात् पूर्वं <a href="disclaimer.html?lang=sa">सुरक्षा-अस्वीकरणं</a> पठतु। विधिकृतायां सीमायां प्रयोगः “यथास्थितम्” इति प्रदीयते; तथापि बल्गेरिया-यूरोपीयसङ्घस्य अनिवार्यउपभोक्ताधिकाराः न बाध्यन्ते।</p>
+
+      <h2>७. बौद्धिकसम्पदा</h2>
+      <p>प्रयोगस्य कूटलेखनम्, आकृतिः, अनुवादाः, प्रतिरूपाणि च Ivan Kirov इत्यस्य वा अनुज्ञादातॄणां सम्पत्तिः सन्ति।</p>
+
+      <h2>८. परिवर्तनं, स्वीकृतिप्रत्याहारः समाप्तिश्च</h2>
+      <p>नियमाः समयानुसारं परिष्कर्तुं शक्यन्ते; मुख्यपरिवर्तनेषु पुनः सहमतिः याच्यते। प्रोफाइल्-पृष्ठे एते लेखाः कदापि पठितुं शक्यन्ते तथा नियमानां सुरक्षा-अस्वीकरणस्य च स्वीकृतिः प्रत्याहर्तुं शक्यते। प्रत्याहारे सति पुनः स्वीकृतिं यावत् चित्रग्रहणम् इतिहासश्च निरुद्धौ भवतः, मुख्यपृष्ठं प्रोफाइल्-पृष्ठं सन्दर्भसूची च उपलब्धानि तिष्ठन्ति। प्रयोगं विसृज्य भवान् कदापि उपयोगं त्यक्तुं शक्नोति।</p>
+
+      <h2>९. प्रयुक्तविधिः भाषा च</h2>
+      <p>बल्गेरियागणराज्यस्य यूरोपीयसङ्घस्य च विधिः प्रयुज्यते। भाषाभेदे सति, अनिवार्यस्थानीयविधिं विहाय, आङ्ग्लसंस्करणमेव प्रामाणिकं भविष्यति।</p>
+
+      <h2>१०. सम्पर्कः</h2>
+      <p>प्रश्नाय GDPR-याचनायै च: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a>।</p>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const supported = ["en", "bg", "es", "zh", "sa"];
+      const buttons = document.querySelectorAll(".lang-btn");
+      const blocks = document.querySelectorAll(".lang-block");
+
+      function showLang(code) {
+        const lang = supported.includes(code) ? code : "en";
+        blocks.forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+        buttons.forEach(btn => btn.classList.toggle("active", btn.dataset.target === lang));
+        document.documentElement.lang = (lang === "zh") ? "zh-Hans" : lang;
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => showLang(btn.dataset.target));
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const qLang = (params.get("lang") || "").toLowerCase().slice(0, 2);
+      const navLang = (navigator.language || "en").toLowerCase().slice(0, 2);
+      showLang(supported.includes(qLang) ? qLang : (supported.includes(navLang) ? navLang : "en"));
+    })();
+  </script>
+</body>
+</html>
