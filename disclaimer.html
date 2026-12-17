@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CropHealer — AI &amp; Safety Disclaimer</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #121212;
+      --card: #1e1e1e;
+      --text: #e6e6e6;
+      --muted: #a8a8a8;
+      --accent: #ef9a9a;
+      --warn-bg: #2e1f1f;
+      --warn-border: #8d4b4b;
+      --link: #66bb6a;
+      --border: #333333;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8f6;
+        --card: #ffffff;
+        --text: #1c1f1c;
+        --muted: #556055;
+        --accent: #b71c1c;
+        --warn-bg: #fff3f3;
+        --warn-border: #e09f9f;
+        --link: #2e7d32;
+        --border: #d8e0d8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lang-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .lang-btn.active {
+      background: var(--link);
+      color: #ffffff;
+      border-color: var(--link);
+      font-weight: 600;
+    }
+    .lang-block { display: none; }
+    .lang-block.active { display: block; }
+    h1 { margin-top: 0; font-size: 24px; }
+    h2 { margin-top: 22px; font-size: 17px; color: var(--accent); }
+    .warning-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 16px 0;
+    }
+    p, li { font-size: 15px; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    a { color: var(--link); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="lang-bar" aria-label="Language selector">
+      <button type="button" class="lang-btn active" data-target="en">English</button>
+      <button type="button" class="lang-btn" data-target="bg">Български</button>
+      <button type="button" class="lang-btn" data-target="es">Español</button>
+      <button type="button" class="lang-btn" data-target="zh">中文</button>
+      <button type="button" class="lang-btn" data-target="sa">संस्कृतम्</button>
+    </nav>
+
+    <!-- ENGLISH -->
+    <section class="lang-block active" data-lang="en" lang="en">
+      <h1>AI, Agronomic &amp; Safety Disclaimer — CropHealer</h1>
+      <p class="meta">Effective date: December 17, 2026 &bull; Developer: Ivan Kirov (Bulgaria, EU) &bull; Contact: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+
+      <div class="warning-box">
+        <strong>Important:</strong> CropHealer provides automated visual estimates for informational and educational purposes only. It is <strong>not</strong> a substitute for a certified agronomist, plant pathologist, or laboratory testing.
+      </div>
+
+      <h2>1. Model &amp; Hardware Limitations</h2>
+      <p>The machine learning models are trained on a finite set of plant species and leaf conditions. They may misclassify or fail on unlisted species, early or late infection stages, co-infections, nutrient deficiencies, insect damage, drought or weather stress, blurry images, harsh shadows, or cluttered backgrounds. Confidence percentages reflect internal model scores, not guaranteed real-world accuracy.</p>
+      <p>If you choose to download and run the optional high-precision model (384px) on a device with less than 6 GB of RAM despite the in-app warning, you do so at your own discretion; performance, battery usage, or app stability may be degraded.</p>
+
+      <h2>2. Chemical &amp; Pesticide Safety</h2>
+      <p>Never purchase, mix, or apply fungicides, insecticides, herbicides, or other chemical treatments solely based on a result from this App. Before applying any product, independently confirm the diagnosis and strictly follow the manufacturer’s label, dosage, personal protective equipment (PPE), pre-harvest intervals (PHI), and local/EU regulations on authorized substances.</p>
+
+      <h2>3. No Edibility or Toxicity Guarantee</h2>
+      <p><strong>Do not</strong> use CropHealer to determine whether any plant, leaf, fruit, seed, or mushroom is edible, medicinal, safe to consume, or non-toxic to humans, children, pets, or livestock.</p>
+
+      <h2>4. Independent Verification &amp; Responsibility</h2>
+      <p>When managing commercial crops, high-value gardens, or uncertain symptoms, consult a qualified agricultural specialist or extension service. Decisions made using the App remain the sole responsibility of the user. See also our <a href="terms.html">Terms of Use</a> and <a href="https://kiroviivan-code.github.io/crophealer-privacy/">Privacy Policy</a>.</p>
+
+      <p class="meta">In the event of any discrepancy between language versions, the English text prevails unless mandatory local law requires otherwise.</p>
+    </section>
+
+    <!-- BULGARIAN -->
+    <section class="lang-block" data-lang="bg" lang="bg">
+      <h1>Отказ от отговорност (AI и безопасност) — CropHealer</h1>
+      <p class="meta">В сила от: 17 декември 2026 г. &bull; Разработчик: Иван Киров (България, ЕС) &bull; Контакт: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+
+      <div class="warning-box">
+        <strong>Важно:</strong> CropHealer дава автоматизирани визуални оценки единствено с информационна и образователна цел. Приложението <strong>не</strong> замества сертифициран агроном, фитопатолог или лабораторен анализ.
+      </div>
+
+      <h2>1. Ограничения на моделите и хардуера</h2>
+      <p>Моделите за машинно обучение са обучени върху ограничен брой растителни видове и състояния на листата. Те могат да дадат грешен резултат при непознати видове, ранни или късни стадии, смесени инфекции, хранителни дефицити, повреди от вредители, климатичен стрес, размазани снимки, силни сенки или претрупан фон. Процентите на увереност са вътрешни оценки на модела, а не гаранция за реална точност.</p>
+      <p>Ако въпреки предупреждението в приложението изберете да изтеглите и използвате опционалния модел с висока точност (384px) на устройство с под 6 GB RAM, го правите на своя отговорност — възможни са забавяния, по-висок разход на батерия или нестабилност.</p>
+
+      <h2>2. Безопасност при химикали и препарати</h2>
+      <p>Никога не купувайте, не смесвайте и не прилагайте фунгициди, инсектициди, хербициди или други препарати за растителна защита единствено въз основа на резултат от Приложението. Преди употреба потвърдете диагнозата независимо и спазвайте стриктно етикета на производителя, дозировката, личните предпазни средства (ЛПС), карантинния срок и местните/европейските регулации за разрешени вещества.</p>
+
+      <h2>3. Без гаранция за ядливост или токсичност</h2>
+      <p><strong>Не</strong> използвайте CropHealer, за да определяте дали растение, лист, плод, семе или гъба са ядливи, лечебни или безопасни и нетоксични за хора, деца, домашни любимци или селскостопански животни.</p>
+
+      <h2>4. Независима проверка и отговорност</h2>
+      <p>При търговски култури, ценни насаждения или несигурни симптоми се консултирайте с квалифициран агроном. Решенията, взети въз основа на Приложението, са на изключителна отговорност на потребителя. Вижте също <a href="terms.html?lang=bg">Условията за ползване</a> и <a href="https://kiroviivan-code.github.io/crophealer-privacy/">Политиката за поверителност</a>.</p>
+
+      <p class="meta">При разминаване между езиковите версии предимство има английският текст, освен ако императивна местна норма не изисква друго.</p>
+    </section>
+
+    <!-- SPANISH -->
+    <section class="lang-block" data-lang="es" lang="es">
+      <h1>Aviso Legal de IA y Seguridad — CropHealer</h1>
+      <p class="meta">Vigente desde: 17 de diciembre de 2026 &bull; Desarrollador: Ivan Kirov (Bulgaria, UE) &bull; Contacto: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+
+      <div class="warning-box">
+        <strong>Importante:</strong> CropHealer ofrece estimaciones visuales automatizadas solo con fines informativos y educativos. <strong>No</strong> sustituye a un agrónomo certificado, fitopatólogo ni análisis de laboratorio.
+      </div>
+
+      <h2>1. Limitaciones del Modelo y del Hardware</h2>
+      <p>Los modelos están entrenados en un conjunto limitado de especies y afecciones foliares. Pueden fallar ante especies no incluidas, fases tempranas o avanzadas, coinfecciones, carencias nutricionales, plagas, estrés climático, fotos borrosas, sombras intensas o fondos complejos. Los porcentajes reflejan puntuaciones internas del modelo, no precisión real garantizada.</p>
+      <p>Si elige descargar y ejecutar el modelo opcional de alta precisión (384px) en un dispositivo con menos de 6 GB de RAM pese a la advertencia de la aplicación, lo hace bajo su propia responsabilidad; el rendimiento, el consumo de batería o la estabilidad pueden verse afectados.</p>
+
+      <h2>2. Seguridad con Productos Químicos y Fitosanitarios</h2>
+      <p>Nunca adquiera, mezcle ni aplique fungicidas, insecticidas, herbicidas u otros tratamientos químicos basándose únicamente en esta Aplicación. Confirme el diagnóstico de forma independiente y siga estrictamente la etiqueta del fabricante, la dosis, el equipo de protección personal (EPP), los plazos de seguridad y la normativa local y de la UE.</p>
+
+      <h2>3. Sin Garantía de Comestibilidad ni Toxicidad</h2>
+      <p><strong>No</strong> utilice CropHealer para decidir si una planta, hoja, fruto, semilla u hongo es comestible, medicinal o seguro para personas, niños o animales.</p>
+
+      <h2>4. Verificación Independiente y Responsabilidad</h2>
+      <p>En cultivos comerciales o síntomas dudosos, consulte a un especialista agrícola cualificado. Toda decisión basada en la Aplicación es responsabilidad exclusiva del usuario. Consulte también nuestros <a href="terms.html?lang=es">Términos de Uso</a> y la <a href="https://kiroviivan-code.github.io/crophealer-privacy/">Política de Privacidad</a>.</p>
+
+      <p class="meta">En caso de discrepancia entre versiones lingüísticas, prevalece el texto en inglés salvo norma imperativa local en contrario.</p>
+    </section>
+
+    <!-- CHINESE (SIMPLIFIED) -->
+    <section class="lang-block" data-lang="zh" lang="zh-Hans">
+      <h1>AI 与安全免责声明 — CropHealer</h1>
+      <p class="meta">生效日期：2026年12月17日 &bull; 开发者：Ivan Kirov（保加利亚，欧盟） &bull; 联系方式：<a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+
+      <div class="warning-box">
+        <strong>重要提示：</strong>CropHealer 仅提供用于信息与教育参考的自动化视觉识别估算，<strong>不能</strong>替代持证农艺师、植物病理学家或实验室检测。
+      </div>
+
+      <h2>1. 模型与硬件局限性</h2>
+      <p>机器学习模型仅基于有限的植物物种和叶片病害样本训练。对于未收录物种、早期或晚期感染、混合感染、营养缺乏、虫害、气候胁迫、模糊照片、强阴影或复杂背景，模型可能出现误判。置信度百分比仅代表模型内部得分，不保证真实世界准确率。</p>
+      <p>如果您在看到应用内警告后，仍选择在运行内存低于 6 GB 的设备上下载并运行可选高精度模型（384px），相关风险由您自行承担，可能会出现性能下降、耗电增加或应用不稳定等情况。</p>
+
+      <h2>2. 农药与化学品安全警示</h2>
+      <p>切勿仅凭本应用的识别结果购买、配制或施用杀菌剂、杀虫剂、除草剂或其他化学药剂。用药前请独立核实诊断，并严格遵守产品标签说明、剂量、个人防护装备（PPE）、安全间隔期以及当地及欧盟关于禁用/限用药剂的法规。</p>
+
+      <h2>3. 不保证可食用性或无毒性</h2>
+      <p><strong>切勿</strong>使用 CropHealer 判断任何植物、叶片、果实、种子或菌类是否可食用、可药用或对人类、儿童、宠物及牲畜无毒。</p>
+
+      <h2>4. 独立核实与责任承担</h2>
+      <p>对于经济作物、重要园艺种植或不确定症状，请咨询专业农业技术人员。依据本应用做出的任何决定均由用户自行承担责任。另请参阅<a href="terms.html?lang=zh">使用条款</a>与<a href="https://kiroviivan-code.github.io/crophealer-privacy/">隐私政策</a>。</p>
+
+      <p class="meta">如各语言版本存在差异，除非强制性当地法律另有规定，以英文版本为准。</p>
+    </section>
+
+    <!-- SANSKRIT -->
+    <section class="lang-block" data-lang="sa" lang="sa">
+      <h1>कृत्रिमबुद्धि-सुरक्षा-अस्वीकरणम् — CropHealer</h1>
+      <p class="meta">प्रवर्तनतिथिः: १७ दिसम्बर २०२६ &bull; निर्माता: Ivan Kirov (बल्गेरिया, यूरोपीयसङ्घः) &bull; सम्पर्कः: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+
+      <div class="warning-box">
+        <strong>महत्त्वपूर्णम्:</strong> CropHealer केवलं सूचना-शिक्षणार्थं स्वचालितं दृश्य-अनुमानं ददाति। एतत् प्रमाणितस्य कृषिविशेषज्ञस्य, पादपरोगवैद्यस्य वा प्रयोगशालापरीक्षणस्य स्थानं <strong>न</strong> गृह्णाति।
+      </div>
+
+      <h2>१. प्रतिरूपस्य यन्त्रस्य च सीमाः</h2>
+      <p>यन्त्रशिक्षणप्रतिरूपाणि सीमितासु सस्यजातिषु रोगेषु च प्रशिक्षितानि सन्ति। अपरिचितसस्येषु, प्रारम्भिक-अन्तिमदशासु, मिश्रसंक्रमणेषु, पोषकन्यूनतायां, कीटक्षतौ, अस्पष्टचित्रेषु वा दोषः सम्भवति। विश्वासप्रतिशतानि केवलम् आन्तरिकगणनाफलानि सन्ति, न तु निश्चितसत्यतायाः प्रमाणम्।</p>
+      <p>यदि प्रयोगस्य चेतावनीम् अपि अवगणय्य ६ GB इत्यस्मात् न्यून-RAM-युक्ते यन्त्रे ऐच्छिकं उच्चसूक्ष्मप्रतिरूपं (384px) उपयुज्यते, तर्हि तत् स्वकीये दायित्वे एव भविष्यति; गतिः, विद्युद्व्ययः, स्थिरता वा प्रभाविता भवितुम् अर्हति।</p>
+
+      <h2>२. रसायन-कीटनाशकसुरक्षा</h2>
+      <p>केवलं प्रयोगस्य परिणामम् आधृत्य कवकनाशकानि, कीटनाशकानि, तृणनाशकानि वा अन्यानि रसायनानि कदापि न क्रेतव्यानि, न मिश्रयितव्यानि, न च प्रयोक्तव्यानि। प्रयोगात् पूर्वं स्वतन्त्ररूपेण निदानं निश्चित्य उत्पादपत्रस्य निर्देशान्, मात्रां, सुरक्षा-उपकरणानि, स्थानीय-यूरोपीयनियमान् च पालयतु।</p>
+
+      <h2>३. खाद्यता-अविषता-प्रमाणाभावः</h2>
+      <p>किमपि सस्यं, पर्णं, फलं, बीजं, छत्रकं वा मनुष्येभ्यः, बालेभ्यः, पशुभ्यः वा खाद्यम् अविषं वा इति निर्णेतुं CropHealer इत्यस्य उपयोगः मा क्रियताम्।</p>
+
+      <h2>४. स्वतन्त्रपरीक्षणं दायित्वं च</h2>
+      <p>व्यावसायिककृषिकार्येषु सन्देहयुक्तलक्षणेषु वा योग्यं कृषिविशेषज्ञं पृच्छतु। प्रयोगानुसारं कृतानां निर्णयानां दायित्वं केवलम् उपयोक्तुः एव अस्ति। <a href="terms.html?lang=sa">उपयोगनियमाः</a> तथा <a href="https://kiroviivan-code.github.io/crophealer-privacy/">गोपनीयतानीतिः</a> अपि पश्यतु।</p>
+
+      <p class="meta">भाषाभेदे सति, अनिवार्यस्थानीयविधिं विहाय, आङ्ग्लपाठः एव प्रामाणिकः भविष्यति।</p>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const supported = ["en", "bg", "es", "zh", "sa"];
+      const buttons = document.querySelectorAll(".lang-btn");
+      const blocks = document.querySelectorAll(".lang-block");
+
+      function showLang(code) {
+        const lang = supported.includes(code) ? code : "en";
+        blocks.forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+        buttons.forEach(btn => btn.classList.toggle("active", btn.dataset.target === lang));
+        document.documentElement.lang = (lang === "zh") ? "zh-Hans" : lang;
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => showLang(btn.dataset.target));
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const qLang = (params.get("lang") || "").toLowerCase().slice(0, 2);
+      const navLang = (navigator.language || "en").toLowerCase().slice(0, 2);
+      showLang(supported.includes(qLang) ? qLang : (supported.includes(navLang) ? navLang : "en"));
+    })();
+  </script>
+</body>
+</html>
