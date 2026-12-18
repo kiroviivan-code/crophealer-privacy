@@ -3,59 +3,245 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy — CropHealer</title>
+  <title>CropHealer — Privacy Policy</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1f2937; }
-    h1, h2 { color: #14532d; }
-    hr { margin: 40px 0; border: 0; border-top: 1px solid #d1d5db; }
+    :root {
+      color-scheme: light dark;
+      --bg: #121212;
+      --card: #1e1e1e;
+      --text: #e6e6e6;
+      --muted: #a8a8a8;
+      --accent: #66bb6a;
+      --border: #333333;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8f6;
+        --card: #ffffff;
+        --text: #1c1f1c;
+        --muted: #556055;
+        --accent: #2e7d32;
+        --border: #d8e0d8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lang-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .lang-block { display: none; }
+    .lang-block.active { display: block; }
+    h1 { margin-top: 0; font-size: 24px; }
+    h2 { margin-top: 22px; font-size: 17px; color: var(--accent); }
+    p, li { font-size: 15px; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    a { color: var(--accent); }
+    ul { padding-left: 22px; }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy — CropHealer</h1>
-  <p><strong>Effective Date:</strong> December 15, 2026<br>
-  <strong>Application Package:</strong> com.kirov.crophealer<br>
-  <strong>Developer:</strong> Ivan Kirov, email: kirov.i.ivan@gmail.com</p>
+<div class="container">
+  <nav class="lang-bar" aria-label="Language selector">
+    <button type="button" class="lang-btn active" data-target="en">English</button>
+    <button type="button" class="lang-btn" data-target="bg">Български</button>
+    <button type="button" class="lang-btn" data-target="es">Español</button>
+    <button type="button" class="lang-btn" data-target="zh">中文</button>
+    <button type="button" class="lang-btn" data-target="sa">संस्कृतम्</button>
+  </nav>
 
-  <h2>1. Overview</h2>
-  <p>CropHealer is an offline-first plant species and disease recognition application. We do not require user accounts and do not collect names, email addresses, phone numbers, or precise location data.</p>
+  <!-- ENGLISH -->
+  <section class="lang-block active" data-lang="en" lang="en">
+    <h1>Privacy Policy — CropHealer</h1>
+    <p class="meta">Effective date: December 15, 2026 &bull; App ID: <code>com.kirov.crophealer</code> &bull; Developer: Ivan Kirov (Bulgaria, EU) &bull; Contact: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
 
-  <h2>2. Camera and Local Image Processing</h2>
-  <p>The app requests access to your device camera and photo gallery solely to capture or select leaf images for botanical classification. All neural network inference runs locally on your device. Photos are not uploaded automatically.</p>
+    <h2>1. Overview</h2>
+    <p>CropHealer is an offline-first plant species and disease recognition application. We do not require user accounts and do not collect names, email addresses, phone numbers, or precise location data.</p>
 
-  <h2>3. Optional Diagnostic Feedback</h2>
-  <p>Data is transmitted to our cloud database (Google Cloud Firestore) only when you explicitly tap the feedback buttons ("Yes" or "No" on a diagnosis result, or submit text feedback). When submitted, the app transmits:</p>
-  <ul>
-    <li>Anonymous technical diagnostics (predicted and corrected plant/condition labels, confidence scores, inference latency, selected language, device model, and Android OS version).</li>
-    <li>A resized, anonymized 384×384 pixel JPEG crop of the scanned leaf (without EXIF GPS metadata) used exclusively to improve plant disease recognition accuracy.</li>
-  </ul>
+    <h2>2. Camera and Local Image Processing</h2>
+    <p>The app requests access to your device camera and photo gallery solely to capture or select leaf images for botanical classification. All neural network inference runs locally on your device. Photos are not uploaded automatically.</p>
 
-  <h2>4. Data Security and Retention</h2>
-  <p>All optional telemetry is encrypted in transit via HTTPS/TLS and stored securely in Google Cloud Firestore with strict write-only access rules. Because submissions are anonymous and not linked to user accounts, individual records cannot be tied back to a specific person.</p>
+    <h2>3. Optional Diagnostic Feedback</h2>
+    <p>Data is transmitted to our cloud database (Google Cloud Firestore) only when you explicitly tap the feedback buttons ("Yes" or "No" on a diagnosis result, or submit text feedback). When submitted, the app transmits:</p>
+    <ul>
+      <li>Anonymous technical diagnostics (predicted and corrected plant/condition labels, confidence scores, inference latency, selected language, device model, and Android OS version).</li>
+      <li>A resized, anonymized 384&times;384 pixel JPEG crop of the scanned leaf (without EXIF GPS metadata) used exclusively to improve plant disease recognition accuracy.</li>
+    </ul>
 
-  <h2>5. Contact</h2>
-  <p>For privacy inquiries, contact the developer via the support email listed on the Google Play Store page.</p>
+    <h2>4. Data Security and Retention</h2>
+    <p>All optional telemetry is encrypted in transit via HTTPS/TLS and stored securely in Google Cloud Firestore with strict write-only access rules. Because submissions are anonymous and not linked to user accounts, individual records cannot be tied back to a specific person.</p>
 
-  <hr>
+    <h2>5. Contact</h2>
+    <p>For privacy inquiries, contact the developer at <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> or via the support email listed on the Google Play Store page.</p>
 
-  <h1>Политика за поверителност — CropHealer</h1>
-  <p><strong>Дата на влизане в сила:</strong> 15 декември 2026 г.<br>
-  <strong>Идентификатор на пакета:</strong> com.kirov.crophealer<br>
-  <strong>Разработчик:</strong> Иван Киров, имейл: kirov.i.ivan@gmail.com</p>
+    <p class="meta">See also our <a href="terms.html">Terms of Use</a> and <a href="disclaimer.html">AI &amp; Safety Disclaimer</a>. In the event of any discrepancy between language versions, the English text prevails unless mandatory local law requires otherwise.</p>
+  </section>
 
-  <h2>1. Обща информация</h2>
-  <p>CropHealer е приложение за разпознаване на растителни видове и болести с локална обработка на данните. Приложението не изисква регистрация и не събира имена, имейл адреси, телефонни номера или GPS местоположение.</p>
+  <!-- BULGARIAN -->
+  <section class="lang-block" data-lang="bg" lang="bg">
+    <h1>Политика за поверителност — CropHealer</h1>
+    <p class="meta">В сила от: 15 декември 2026 г. &bull; App ID: <code>com.kirov.crophealer</code> &bull; Разработчик: Иван Киров (България, ЕС) &bull; Контакт: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
 
-  <h2>2. Камера и локална обработка на изображения</h2>
-  <p>Достъпът до камерата и галерията се използва единствено за заснемане или избор на снимка на листо за анализ. Изчисленията на невронните мрежи се извършват изцяло локално на устройството. Снимките не се изпращат автоматично към външни сървъри.</p>
+    <h2>1. Обща информация</h2>
+    <p>CropHealer е приложение за разпознаване на растителни видове и болести с локална обработка на данните. Приложението не изисква регистрация и не събира имена, имейл адреси, телефонни номера или GPS местоположение.</p>
 
-  <h2>3. Доброволна диагностична обратна връзка</h2>
-  <p>Данни се изпращат към Google Cloud Firestore само когато изрично натиснете бутон за обратна връзка („Да“ или „Не“ след диагноза, или изпратите предложение). В този случай се предават:</p>
-  <ul>
-    <li>Анонимизирани диагностични метаданни (разпознат и коригиран вид/болест, вероятности, време за обработка, избран език, модел на устройството и версия на Android).</li>
-    <li>Оразмерена до 384×384 пиксела анонимизирана JPEG изрезка от листото (без EXIF метаданни за местоположение), използвана единствено за подобряване на точността на моделите.</li>
-  </ul>
+    <h2>2. Камера и локална обработка на изображения</h2>
+    <p>Достъпът до камерата и галерията се използва единствено за заснемане или избор на снимка на листо за анализ. Изчисленията на невронните мрежи се извършват изцяло локално на устройството. Снимките не се изпращат автоматично към външни сървъри.</p>
 
-  <h2>4. Сигурност на данните</h2>
-  <p>Всички данни при обратна връзка се криптират при пренос чрез HTTPS/TLS и се съхраняват в Google Cloud Firestore при строги правила за сигурност без публичен достъп за четене.</p>
+    <h2>3. Доброволна диагностична обратна връзка</h2>
+    <p>Данни се изпращат към Google Cloud Firestore само когато изрично натиснете бутон за обратна връзка („Да“ или „Не“ след диагноза, или изпратите предложение). В този случай се предават:</p>
+    <ul>
+      <li>Анонимизирани диагностични метаданни (разпознат и коригиран вид/болест, вероятности, време за обработка, избран език, модел на устройството и версия на Android).</li>
+      <li>Оразмерена до 384&times;384 пиксела анонимизирана JPEG изрезка от листото (без EXIF метаданни за местоположение), използвана единствено за подобряване на точността на моделите.</li>
+    </ul>
+
+    <h2>4. Сигурност и съхранение на данните</h2>
+    <p>Всички данни при обратна връзка се криптират при пренос чрез HTTPS/TLS и се съхраняват в Google Cloud Firestore при строги правила за сигурност без публичен достъп за четене. Тъй като изпратените данни са анонимни и не са свързани с потребителски акаунти, отделните записи не могат да бъдат обвързани с конкретно лице.</p>
+
+    <h2>5. Контакт</h2>
+    <p>При въпроси относно поверителността се свържете с разработчика на <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> или чрез имейла за поддръжка, посочен на страницата в Google Play Store.</p>
+
+    <p class="meta">Вижте също <a href="terms.html?lang=bg">Условията за ползване</a> и <a href="disclaimer.html?lang=bg">Отказа от отговорност (AI и безопасност)</a>. При разминаване между езиковите версии предимство има английският текст, освен ако императивна местна норма не изисква друго.</p>
+  </section>
+
+  <!-- SPANISH -->
+  <section class="lang-block" data-lang="es" lang="es">
+    <h1>Política de Privacidad — CropHealer</h1>
+    <p class="meta">Vigente desde: 15 de diciembre de 2026 &bull; App ID: <code>com.kirov.crophealer</code> &bull; Desarrollador: Ivan Kirov (Bulgaria, UE) &bull; Contacto: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+
+    <h2>1. Información General</h2>
+    <p>CropHealer es una aplicación de reconocimiento de especies vegetales y enfermedades con procesamiento local (offline-first). No requiere cuentas de usuario y no recopila nombres, direcciones de correo electrónico, números de teléfono ni datos precisos de ubicación.</p>
+
+    <h2>2. Cámara y Procesamiento Local de Imágenes</h2>
+    <p>La aplicación solicita acceso a la cámara y la galería de fotos únicamente para capturar o seleccionar imágenes de hojas con fines de clasificación botánica. Toda la inferencia de redes neuronales se ejecuta localmente en su dispositivo. Las fotos no se suben automáticamente.</p>
+
+    <h2>3. Comentarios de Diagnóstico Opcionales</h2>
+    <p>Los datos se transmiten a nuestra base de datos en la nube (Google Cloud Firestore) únicamente cuando pulsa de forma expresa los botones de comentarios (“Sí” o “No” en un resultado de diagnóstico, o envía un comentario de texto). Al enviarlos, la aplicación transmite:</p>
+    <ul>
+      <li>Diagnósticos técnicos anónimos (etiquetas de planta/afección previstas y corregidas, puntuaciones de confianza, latencia de inferencia, idioma seleccionado, modelo de dispositivo y versión de Android).</li>
+      <li>Un recorte JPEG anonimizado y redimensionado de 384&times;384 píxeles de la hoja escaneada (sin metadatos EXIF de ubicación GPS), utilizado exclusivamente para mejorar la precisión del reconocimiento de enfermedades vegetales.</li>
+    </ul>
+
+    <h2>4. Seguridad y Conservación de los Datos</h2>
+    <p>Toda la telemetría opcional se cifra en tránsito mediante HTTPS/TLS y se almacena de forma segura en Google Cloud Firestore con reglas estrictas de acceso de solo escritura. Dado que los envíos son anónimos y no están vinculados a cuentas de usuario, los registros individuales no pueden asociarse a una persona concreta.</p>
+
+    <h2>5. Contacto</h2>
+    <p>Para consultas relacionadas con la privacidad, póngase en contacto con el desarrollador en <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> o mediante el correo electrónico de soporte indicado en la página de Google Play Store.</p>
+
+    <p class="meta">Consulte también nuestros <a href="terms.html?lang=es">Términos de Uso</a> y el <a href="disclaimer.html?lang=es">Aviso Legal de IA y Seguridad</a>. En caso de discrepancia entre versiones lingüísticas, prevalece el texto en inglés salvo norma imperativa local en contrario.</p>
+  </section>
+
+  <!-- CHINESE (SIMPLIFIED) -->
+  <section class="lang-block" data-lang="zh" lang="zh-Hans">
+    <h1>隐私政策 — CropHealer</h1>
+    <p class="meta">生效日期：2026年12月15日 &bull; App ID：<code>com.kirov.crophealer</code> &bull; 开发者：Ivan Kirov（保加利亚，欧盟） &bull; 联系方式：<a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+
+    <h2>1. 概述</h2>
+    <p>CropHealer 是一款以离线本地处理为核心的植物物种与病害识别应用。我们不要求注册用户账户，也不收集姓名、电子邮箱地址、电话号码或精确位置信息。</p>
+
+    <h2>2. 相机与本地图像处理</h2>
+    <p>本应用请求访问您的设备相机和相册，仅用于拍摄或选择叶片照片以进行植物分类。所有神经网络推理均在您的设备本地运行，照片不会自动上传至外部服务器。</p>
+
+    <h2>3. 可选诊断反馈</h2>
+    <p>仅当您明确点击反馈按钮（在诊断结果页面点击“是”或“否”，或提交文本反馈）时，数据才会传输至我们的云端数据库（Google Cloud Firestore）。提交时，本应用会发送：</p>
+    <ul>
+      <li>匿名技术诊断信息（预测与修正后的植物/病害标签、置信度分数、推理耗时、所选语言、设备型号及 Android 系统版本）。</li>
+      <li>经过缩放和匿名化处理的 384&times;384 像素叶片 JPEG 裁剪图（不含 EXIF GPS 位置元数据），仅用于提高植物病害识别准确率。</li>
+    </ul>
+
+    <h2>4. 数据安全与保留</h2>
+    <p>所有可选反馈数据在传输过程中均通过 HTTPS/TLS 加密，并安全存储于配置了严格仅写入访问规则（无公开读取权限）的 Google Cloud Firestore 中。由于提交内容为匿名数据且未关联任何用户账户，单条记录无法回溯至特定个人。</p>
+
+    <h2>5. 联系方式</h2>
+    <p>如有隐私相关问题，请通过 <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> 或 Google Play 商店页面上列出的支持邮箱联系开发者。</p>
+
+    <p class="meta">另请参阅<a href="terms.html?lang=zh">使用条款</a>与<a href="disclaimer.html?lang=zh">AI 与安全免责声明</a>。如各语言版本存在差异，除非强制性当地法律另有规定，以英文版本为准。</p>
+  </section>
+
+  <!-- SANSKRIT -->
+  <section class="lang-block" data-lang="sa" lang="sa">
+    <h1>गोपनीयतानीतिः — CropHealer</h1>
+    <p class="meta">प्रवर्तनतिथिः: १५ दिसम्बर २०२६ &bull; App ID: <code>com.kirov.crophealer</code> &bull; निर्माता: Ivan Kirov (बल्गेरिया, यूरोपीयसङ्घः) &bull; सम्पर्कः: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+
+    <h2>१. सामान्यपरिचयः</h2>
+    <p>CropHealer इत्येषः स्थानीयप्रक्रियाधारितः सस्यजाति-रोगपरिचयप्रयोगः अस्ति। अस्मिन् उपयोगकर्ताखातायाः आवश्यकता नास्ति; नाम, ईमेल्-सङ्केतः, दूरभाषसङ्ख्या, सटीकस्थानदत्तांशः वा न सङ्गृह्यते।</p>
+
+    <h2>२. छायाचित्रग्राही स्थानीयचित्रप्रक्रिया च</h2>
+    <p>अयं प्रयोगः केवलं वनस्पतिवर्गीकरणाय पर्णचित्राणि ग्रहीतुं चेतुं वा भवतः यन्त्रस्य छायाचित्रग्राहिणः चित्रसङ्ग्रहस्य च अनुमतिं याचते। सर्वा तन्त्रिकाजालगणना भवतः यन्त्रे एव स्थानीयरूपेण भवति। चित्राणि स्वयमेव न प्रेष्यन्ते।</p>
+
+    <h2>३. ऐच्छिकी निदानप्रतिपुष्टिः</h2>
+    <p>दत्तांशः केवलं तदा एव अस्माकं मेघदत्तांशकोशे (Google Cloud Firestore) प्रेष्यते यदा भवान् स्पष्टरूपेण प्रतिपुष्टिबटनं (“आम्” वा “न” निदानपरिणामे) नुदति अथवा लिखितप्रतिपुष्टिं प्रेषयति। प्रेषणे प्रयोगः एतत् प्रेषयति:</p>
+    <ul>
+      <li>अनामिकं तकनीकीनिदानविवरणम् (अनुमानित-संशोधितसस्यरोगनामानि, विश्वासप्रतिशतानि, गणनासमयः, चिता भाषा, यन्त्रप्रकारः, Android संस्करणं च)।</li>
+      <li>परीक्षितपर्णस्य EXIF GPS स्थानविवरणरहितं 384&times;384 पिक्सेल्-परिमितम् अनामिकं JPEG चित्रांशः, यः केवलं सस्यरोगपरिचयशुद्धतावर्धनाय उपयुज्यते।</li>
+    </ul>
+
+    <h2>४. दत्तांशसुरक्षा संरक्षणं च</h2>
+    <p>सर्वः ऐच्छिकदत्तांशः प्रेषणकाले HTTPS/TLS द्वारा गोपितः भवति तथा केवललेखनानुमतिनियमेन (सार्वजनिकपठनानुमतिं विना) Google Cloud Firestore मध्ये सुरक्षिततया रक्ष्यते। यतः प्रेषितानि विवरणानि अनामिकानि उपयोगकर्ताखातासम्बद्धानि च न सन्ति, अतः व्यक्तिगतलेखः केनचिद् विशिष्टव्यक्तिना सह न सम्बध्यते।</p>
+
+    <h2>५. सम्पर्कः</h2>
+    <p>गोपनीयताविषयकप्रश्नेभ्यः <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> इत्यत्र अथवा Google Play Store पृष्ठे उल्लिखिते सहायता-ईमेल्-सङ्केते निर्मातारं सम्पर्कयतु।</p>
+
+    <p class="meta"><a href="terms.html?lang=sa">उपयोगनियमाः</a> तथा <a href="disclaimer.html?lang=sa">कृत्रिमबुद्धि-सुरक्षा-अस्वीकरणम्</a> अपि पश्यतु। भाषाभेदे सति, अनिवार्यस्थानीयविधिं विहाय, आङ्ग्लपाठः एव प्रामाणिकः भविष्यति।</p>
+  </section>
+</div>
+
+<script>
+  (function () {
+    const supported = ["en", "bg", "es", "zh", "sa"];
+    const buttons = document.querySelectorAll(".lang-btn");
+    const blocks = document.querySelectorAll(".lang-block");
+
+    function showLang(code) {
+      const lang = supported.includes(code) ? code : "en";
+      blocks.forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      buttons.forEach(btn => btn.classList.toggle("active", btn.dataset.target === lang));
+      document.documentElement.lang = (lang === "zh") ? "zh-Hans" : lang;
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => showLang(btn.dataset.target));
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const qLang = (params.get("lang") || "").toLowerCase().slice(0, 2);
+    const navLang = (navigator.language || "en").toLowerCase().slice(0, 2);
+    showLang(supported.includes(qLang) ? qLang : (supported.includes(navLang) ? navLang : "en"));
+  })();
+</script>
 </body>
 </html>
