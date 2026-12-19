@@ -13,6 +13,7 @@
       --muted: #a8a8a8;
       --accent: #66bb6a;
       --border: #333333;
+      --callout-bg: #1a261b;
     }
     @media (prefers-color-scheme: light) {
       :root {
@@ -22,6 +23,7 @@
         --muted: #556055;
         --accent: #2e7d32;
         --border: #d8e0d8;
+        --callout-bg: #eef5ee;
       }
     }
     * { box-sizing: border-box; }
@@ -68,10 +70,27 @@
     .lang-block.active { display: block; }
     h1 { margin-top: 0; font-size: 24px; }
     h2 { margin-top: 22px; font-size: 17px; color: var(--accent); }
+    h3 { margin-top: 14px; margin-bottom: 6px; font-size: 15px; }
     p, li { font-size: 15px; }
     .meta { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .callout {
+      background: var(--callout-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 1px 4px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
     a { color: var(--accent); }
     ul { padding-left: 22px; }
+    li { margin-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -87,26 +106,54 @@
   <!-- ENGLISH -->
   <section class="lang-block active" data-lang="en" lang="en">
     <h1>Privacy Policy — CropHealer</h1>
-    <p class="meta">Effective date: December 15, 2026 &bull; App ID: <code>com.kirov.crophealer</code> &bull; Developer: Ivan Kirov (Bulgaria, EU) &bull; Contact: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+    <p class="meta">Effective date: December 19, 2026 &bull; Version: 1.0.0 &bull; App ID: <code>com.kirov.crophealer</code> &bull; Developer &amp; Data Controller: Ivan Kirov (Bulgaria, EU) &bull; Contact: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
 
-    <h2>1. Overview</h2>
-    <p>CropHealer is an offline-first plant species and disease recognition application. We do not require user accounts and do not collect names, email addresses, phone numbers, or precise location data.</p>
+    <h2>1. Overview &amp; Local Processing</h2>
+    <p>CropHealer is an offline-first plant species and disease recognition application. We do not require user accounts and do not collect names, email addresses, phone numbers, or precise GPS location data.</p>
+    <p>Core plant leaf analysis runs locally on your device using the bundled standard 224px neural network model (and, if you choose to download it on demand via Google Play Asset Delivery, the optional 384px high-precision model). Saved scan history (<code>CropGuardHistory/</code>), consent settings (<code>crophealer_consent_prefs.xml</code>), and daily upload counters (<code>crophealer_telemetry_prefs.xml</code>) are stored locally and excluded from Android cloud backup.</p>
 
-    <h2>2. Camera and Local Image Processing</h2>
-    <p>The app requests access to your device camera and photo gallery solely to capture or select leaf images for botanical classification. All neural network inference runs locally on your device. Photos are not uploaded automatically.</p>
+    <h2>2. Camera, Gallery &amp; ONNX Runtime Telemetry</h2>
+    <p>The app requests access to your device camera and photo gallery solely to capture or select leaf images for botanical classification. Photos are not uploaded automatically.</p>
+    <div class="callout"><strong>Disabled Microsoft 1DS telemetry:</strong> CropHealer runs inference with ONNX Runtime and explicitly configures the environment variable <code>ORT_DISABLE_TELEMETRY=1</code> to disable Microsoft OneDS (1DS) diagnostic telemetry. The app does not integrate Microsoft analytics or third-party crash-reporting SDKs.</div>
 
-    <h2>3. Optional Diagnostic Feedback</h2>
-    <p>Data is transmitted to our cloud database (Google Cloud Firestore) only when you explicitly tap the feedback buttons ("Yes" or "No" on a diagnosis result, or submit text feedback). When submitted, the app transmits:</p>
+    <h2>3. Advertising, Tracking &amp; Subscriptions</h2>
+    <p>Version 1.0.0 contains <strong>no advertising SDKs, no Google Advertising ID (<code>AD_ID</code>), no personalized or behavioral ads, no cross-app tracking, and no paid subscriptions</strong>. If future versions introduce advertisements, consent for users in the EEA and the United Kingdom will be managed through Google’s certified consent dialog (UMP), and this Privacy Policy will be updated before any such release.</p>
+
+    <h2>4. Optional Cloud Feedback &amp; Data Flywheel</h2>
+    <p>No scan data is sent to the cloud during normal scanning. CropHealer uses <strong>Google Cloud Firestore</strong> (hosted by Google) solely for two optional, user-initiated feedback mechanisms:</p>
+
+    <h3>4.1 Optional Data Flywheel (separate opt-in consent)</h3>
+    <p>Data Flywheel uploads occur <strong>only</strong> if you explicitly enable the optional Data Flywheel consent checkbox (which can be changed or withdrawn at any time in the <strong>Profile</strong> screen) and rate or correct a diagnosis result:</p>
     <ul>
-      <li>Anonymous technical diagnostics (predicted and corrected plant/condition labels, confidence scores, inference latency, selected language, device model, and Android OS version).</li>
-      <li>A resized, anonymized 384&times;384 pixel JPEG crop of the scanned leaf (without EXIF GPS metadata) used exclusively to improve plant disease recognition accuracy.</li>
+      <li><strong>Diagnostic metadata (<code>diagnosis_feedback</code> collection):</strong> <code>scanId</code> (timestamp-based ID), <code>serverTimestamp</code>, <code>captureTimestampMs</code>, local date and time (<code>captureDateTime</code>, format <code>dd.MM.yyyy HH:mm:ss</code>), selected language (<code>langCode</code>), feedback type (<code>verified_correct</code>, <code>user_corrected</code>, or <code>custom_species</code>), predicted and corrected plant/condition labels, top-5 plant and top-5 condition candidates with probabilities, health probability, recognition state, confidence tier, entropy metrics, image quality metrics (blur, brightness, contrast/uniformity), model architecture (<code>mobilenet_v3_large_303</code> or <code>convnext_small_384_303</code>), inference time in milliseconds, device model (manufacturer and model), Android SDK version, and crop upload status/size fields.</li>
+      <li><strong>Model-ready leaf crop (<code>active_learning_crops</code> collection):</strong> uploaded <strong>only</strong> when Data Flywheel consent is active and either you mark a diagnosis as incorrect/corrected, <em>or</em> you confirm a diagnosis with low confidence (or primary condition probability between <code>0.055</code> and <code>0.65</code>). Uploads are limited to a maximum of <strong>10 crops per device per day</strong> and <strong>900,000 bytes</strong> per crop (JPEG quality 80). Each record contains <code>scanId</code>, <code>serverTimestamp</code>, <code>captureTimestampMs</code>, date folder (<code>dayFolder</code>), sanitized target label (<code>targetLabel</code>), dimensions (<code>384&times;384</code>), MIME type (<code>image/jpeg</code>), byte size (<code>cropSizeBytes</code>), and the center-cropped <code>384&times;384</code> JPEG image (<code>imageBlob</code>). Re-encoding applies image orientation and <strong>strips all EXIF metadata</strong> (including camera details, capture tags, and GPS coordinates).</li>
     </ul>
 
-    <h2>4. Data Security and Retention</h2>
-    <p>All optional telemetry is encrypted in transit via HTTPS/TLS and stored securely in Google Cloud Firestore with strict write-only access rules. Because submissions are anonymous and not linked to user accounts, individual records cannot be tied back to a specific person.</p>
+    <h3>4.2 Free-text App Feedback &amp; Missing-Plant Reports (<code>app_feedback</code> collection)</h3>
+    <p>When you explicitly tap <strong>Send</strong> on the improvement feedback or missing-plant form, the app transmits the text you entered (<code>feedback</code>), <code>serverTimestamp</code>, <code>captureTimestampMs</code>, <code>captureDateTime</code> (<code>dd.MM.yyyy HH:mm:ss</code>), selected language (<code>langCode</code>), and <code>deviceModel</code>. This explicit submission works independently of the Data Flywheel opt-in toggle. Please do not include personal information (such as your name, address, phone number, or email) in free-text feedback.</p>
 
-    <h2>5. Contact</h2>
-    <p>For privacy inquiries, contact the developer at <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> or via the support email listed on the Google Play Store page.</p>
+    <p>Under the EU General Data Protection Regulation (GDPR), optional Data Flywheel uploads and explicit feedback submissions are processed based on your voluntary consent (Article 6(1)(a) GDPR). Diagnostic data is processed exclusively to evaluate and improve plant species and disease recognition accuracy.</p>
+
+    <h2>5. Security, Infrastructure &amp; Retention Schedule</h2>
+    <p>All optional feedback and Data Flywheel submissions are encrypted in transit via HTTPS/TLS and stored in Google Cloud Firestore with strict <strong>write-only</strong> client security rules (no public read access). Google acts as a cloud infrastructure processor for Firestore; transfers, if any, are governed by Google’s standard contractual safeguards.</p>
+    <p>Firestore is used strictly as a <strong>temporary staging inbox</strong> under the following retention schedule:</p>
+    <ul>
+      <li><strong>Cloud storage (Google Cloud Firestore — <code>active_learning_crops</code>, <code>diagnosis_feedback</code>, <code>app_feedback</code>):</strong> retained for <strong>up to 90 days</strong> from submission, or deleted earlier once retrieved and verified locally for processing.</li>
+      <li><strong>Private local staging inbox:</strong> retrieved raw records are kept locally for <strong>up to 30 days after retrieval</strong> while undergoing screening, deduplication, and review. Any accidental non-plant, blurry, or potentially sensitive images (such as faces or text) are quarantined and permanently deleted without entering any dataset.</li>
+      <li><strong>Long-term de-identified outputs:</strong> only manually verified leaf crops (detached from <code>scanId</code>, <code>captureDateTime</code>, and <code>deviceModel</code>), aggregated error statistics, and non-personal bug/feature notes are kept long term to improve future CropHealer models.</li>
+    </ul>
+
+    <h2>6. Data Deletion Procedure &amp; Your Rights</h2>
+    <ul>
+      <li><strong>Local data on your device:</strong> delete individual or all saved scans inside the <strong>History</strong> screen, clear app storage in Android Settings (<em>Apps &rarr; CropHealer &rarr; Storage &rarr; Clear data</em>), or uninstall the app.</li>
+      <li><strong>Withdraw consent:</strong> turn off <strong>Data Flywheel</strong> at any time in the <strong>Profile</strong> screen to immediately stop all future <code>diagnosis_feedback</code> and <code>active_learning_crops</code> uploads without affecting local scanning or scan history. You may also withdraw acceptance of the Terms of Use and Disclaimer in <strong>Profile</strong>.</li>
+      <li><strong>Request deletion of cloud or staging records:</strong> because CropHealer does not use user accounts, email <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> with details that help locate your submission—such as the approximate date and time (<code>dd.MM.yyyy HH:mm:ss</code>), device model, selected language, or text from an <code>app_feedback</code> submission. Matching records in Firestore (within the 90-day window) and in the local staging inbox (within the 30-day window) will be deleted, and we will confirm within <strong>30 days</strong>.</li>
+      <li><strong>De-identified data limitation (Article 11 GDPR):</strong> once verified leaf crops or aggregated metrics have been detached from <code>scanId</code>, <code>captureDateTime</code>, and <code>deviceModel</code>, they cannot be linked back to a specific individual and can no longer be retrieved or deleted individually.</li>
+      <li><strong>Supervisory authority:</strong> where GDPR applies, you also have the right to request access, rectification, or restriction, and to lodge a complaint with your local data protection authority (in Bulgaria: the Commission for Personal Data Protection — CPDP, <code>cpdp.bg</code>).</li>
+    </ul>
+
+    <h2>7. Changes &amp; Contact</h2>
+    <p>We may update this Privacy Policy as the app evolves; the updated effective date will appear at the top of this document. For privacy inquiries or deletion requests, contact Ivan Kirov at <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> or via the support email listed on the Google Play Store page.</p>
 
     <p class="meta">See also our <a href="terms.html">Terms of Use</a> and <a href="disclaimer.html">AI &amp; Safety Disclaimer</a>. In the event of any discrepancy between language versions, the English text prevails unless mandatory local law requires otherwise.</p>
   </section>
@@ -114,26 +161,54 @@
   <!-- BULGARIAN -->
   <section class="lang-block" data-lang="bg" lang="bg">
     <h1>Политика за поверителност — CropHealer</h1>
-    <p class="meta">В сила от: 15 декември 2026 г. &bull; App ID: <code>com.kirov.crophealer</code> &bull; Разработчик: Иван Киров (България, ЕС) &bull; Контакт: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+    <p class="meta">В сила от: 19 декември 2026 г. &bull; Версия: 1.0.0 &bull; App ID: <code>com.kirov.crophealer</code> &bull; Разработчик и администратор: Иван Киров (България, ЕС) &bull; Контакт: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
 
-    <h2>1. Обща информация</h2>
-    <p>CropHealer е приложение за разпознаване на растителни видове и болести с локална обработка на данните. Приложението не изисква регистрация и не събира имена, имейл адреси, телефонни номера или GPS местоположение.</p>
+    <h2>1. Обща информация и локална обработка</h2>
+    <p>CropHealer е приложение за разпознаване на растителни видове и болести с локална обработка (offline-first). Не изискваме регистрация и не събираме имена, имейл адреси, телефонни номера или точно GPS местоположение.</p>
+    <p>Основният анализ на листа се извършва изцяло локално на устройството чрез вградения стандартен 224px модел (и, при желание за изтегляне чрез Google Play Asset Delivery, опционалния 384px модел с висока точност). Запазената история (<code>CropGuardHistory/</code>), настройките за съгласие (<code>crophealer_consent_prefs.xml</code>) и дневният брояч за качвания (<code>crophealer_telemetry_prefs.xml</code>) се пазят локално и са изключени от облачното архивиране на Android.</p>
 
-    <h2>2. Камера и локална обработка на изображения</h2>
-    <p>Достъпът до камерата и галерията се използва единствено за заснемане или избор на снимка на листо за анализ. Изчисленията на невронните мрежи се извършват изцяло локално на устройството. Снимките не се изпращат автоматично към външни сървъри.</p>
+    <h2>2. Камера, галерия и телеметрия на ONNX Runtime</h2>
+    <p>Достъпът до камерата и галерията се използва единствено за заснемане или избор на снимка на листо за ботанически анализ. Снимките не се качват автоматично към външни сървъри.</p>
+    <div class="callout"><strong>Изключена Microsoft 1DS телеметрия:</strong> CropHealer изпълнява моделите чрез ONNX Runtime и изрично задава променливата на средата <code>ORT_DISABLE_TELEMETRY=1</code>, за да изключи диагностичната телеметрия Microsoft OneDS (1DS). Приложението не използва Microsoft аналитика или външни SDK-та за отчитане на сривове.</div>
 
-    <h2>3. Доброволна диагностична обратна връзка</h2>
-    <p>Данни се изпращат към Google Cloud Firestore само когато изрично натиснете бутон за обратна връзка („Да“ или „Не“ след диагноза, или изпратите предложение). В този случай се предават:</p>
+    <h2>3. Реклами, проследяване и абонаменти</h2>
+    <p>Версия 1.0.0 не съдържа <strong>рекламни SDK-та, рекламен идентификатор на Google (<code>AD_ID</code>), персонализирани реклами, проследяване между приложения или платени абонаменти</strong>. Ако в бъдещи версии бъдат въведени реклами, съгласието за потребителите в ЕИП и Обединеното кралство ще се управлява чрез сертифициран диалог на Google (UMP), а настоящата политика ще бъде актуализирана предварително.</p>
+
+    <h2>4. Доброволна облачна обратна връзка и Data Flywheel</h2>
+    <p>При обикновено сканиране не се изпращат данни в облака. CropHealer използва <strong>Google Cloud Firestore</strong> единствено за два доброволни, задействани от потребителя механизма:</p>
+
+    <h3>4.1 Доброволен Data Flywheel (отделно opt-in съгласие)</h3>
+    <p>Данни по Data Flywheel се качват <strong>единствено</strong> ако изрично активирате отделната отметка за съгласие Data Flywheel (може да се променя или оттегля по всяко време от екрана <strong>„Профил“</strong>) и оцените или коригирате диагноза:</p>
     <ul>
-      <li>Анонимизирани диагностични метаданни (разпознат и коригиран вид/болест, вероятности, време за обработка, избран език, модел на устройството и версия на Android).</li>
-      <li>Оразмерена до 384&times;384 пиксела анонимизирана JPEG изрезка от листото (без EXIF метаданни за местоположение), използвана единствено за подобряване на точността на моделите.</li>
+      <li><strong>Диагностични метаданни (колекция <code>diagnosis_feedback</code>):</strong> <code>scanId</code> (идентификатор по времеви печат), <code>serverTimestamp</code>, <code>captureTimestampMs</code>, локална дата и час (<code>captureDateTime</code> във формат <code>dd.MM.yyyy HH:mm:ss</code>), избран език (<code>langCode</code>), тип обратна връзка (<code>verified_correct</code>, <code>user_corrected</code> или <code>custom_species</code>), разпознати и коригирани етикети за вид/състояние, топ-5 кандидати за вид и състояние с вероятности, вероятност за здраво растение, състояние на разпознаване, ниво на увереност, метрики за ентропия и качество на кадъра (размазване, яркост, контраст/еднородност), архитектура на модела (<code>mobilenet_v3_large_303</code> или <code>convnext_small_384_303</code>), време за инференс в милисекунди, модел на устройството, версия на Android SDK и статус/размер на качената изрезка.</li>
+      <li><strong>Изрезка от листо за обучение (колекция <code>active_learning_crops</code>):</strong> качва се <strong>само</strong> при активно Data Flywheel съгласие и когато отбележите диагнозата като неточна/коригирана <em>или</em> потвърдите резултат с ниска увереност (или водеща вероятност за състояние между <code>0.055</code> и <code>0.65</code>). Ограничението е до <strong>10 изрезки на устройство дневно</strong> и максимум <strong>900 000 байта</strong> на изображение (JPEG качество 80). Записът съдържа <code>scanId</code>, <code>serverTimestamp</code>, <code>captureTimestampMs</code>, папка по дата (<code>dayFolder</code>), почистен етикет (<code>targetLabel</code>), размери (<code>384&times;384</code>), MIME тип (<code>image/jpeg</code>), размер в байтове (<code>cropSizeBytes</code>) и централно изрязано <code>384&times;384</code> JPEG изображение (<code>imageBlob</code>). При прекодирането се прилага само ориентацията и се <strong>премахват всички EXIF метаданни</strong> (включително камера, дата на снимане и GPS координати).</li>
     </ul>
 
-    <h2>4. Сигурност и съхранение на данните</h2>
-    <p>Всички данни при обратна връзка се криптират при пренос чрез HTTPS/TLS и се съхраняват в Google Cloud Firestore при строги правила за сигурност без публичен достъп за четене. Тъй като изпратените данни са анонимни и не са свързани с потребителски акаунти, отделните записи не могат да бъдат обвързани с конкретно лице.</p>
+    <h3>4.2 Свободен текст и сигнали за липсващо растение (колекция <code>app_feedback</code>)</h3>
+    <p>Когато изрично натиснете <strong>„Изпрати“</strong> във формата за подобрения или липсващо растение, се изпращат въведеният текст (<code>feedback</code>), <code>serverTimestamp</code>, <code>captureTimestampMs</code>, <code>captureDateTime</code> (<code>dd.MM.yyyy HH:mm:ss</code>), избран език (<code>langCode</code>) и <code>deviceModel</code>. Това изрично изпращане работи независимо от отметката Data Flywheel. Моля, не въвеждайте лични данни (имена, адрес, телефон или имейл) в свободен текст.</p>
 
-    <h2>5. Контакт</h2>
-    <p>При въпроси относно поверителността се свържете с разработчика на <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> или чрез имейла за поддръжка, посочен на страницата в Google Play Store.</p>
+    <p>Съгласно Общия регламент относно защитата на данните (GDPR), доброволните качвания по Data Flywheel и изрично изпратената обратна връзка се обработват въз основа на вашето доброволно съгласие (чл. 6, ал. 1, б. „а“ от GDPR), единствено за оценка и подобряване на точността на моделите за разпознаване на растения и болести.</p>
+
+    <h2>5. Сигурност, инфраструктура и срок на съхранение</h2>
+    <p>Всички доброволни данни за обратна връзка и Data Flywheel се криптират при пренос чрез HTTPS/TLS и се съхраняват в Google Cloud Firestore със строги правила <strong>само за запис</strong> (без публичен достъп за четене). Google действа като обработващ лични данни за инфраструктурата на Firestore; евентуални международни трансфери се уреждат чрез стандартните договорни гаранции на Google.</p>
+    <p>Firestore се използва единствено като <strong>временна пощенска кутия (staging inbox)</strong> при следния график за съхранение:</p>
+    <ul>
+      <li><strong>В облака (Google Cloud Firestore — <code>active_learning_crops</code>, <code>diagnosis_feedback</code>, <code>app_feedback</code>):</strong> <strong>до 90 дни</strong> от изпращането или по-рано — след верифицирано локално извличане за обработка.</li>
+      <li><strong>Локална входяща папка (staging):</strong> извлечените сурови записи се пазят локално <strong>до 30 дни след извличането</strong> за преглед, премахване на дубликати и проверка. Случайни не-растителни, размазани или чувствителни изображения (напр. лица или текст) се изолират и изтриват окончателно, без да влизат в масив за обучение.</li>
+      <li><strong>Дългосрочен обезличен резултат:</strong> дългосрочно се съхраняват единствено ръчно проверени изрезки от листа (откачени от <code>scanId</code>, <code>captureDateTime</code> и <code>deviceModel</code>), обобщени статистики за грешки и неперсонални бележки за грешки/идеи за следващи версии.</li>
+    </ul>
+
+    <h2>6. Процедура за изтриване на данни и вашите права</h2>
+    <ul>
+      <li><strong>Локални данни на устройството:</strong> изтрийте отделни или всички сканирания от екрана <strong>„История“</strong>, изчистете хранилището от настройките на Android (<em>Приложения &rarr; CropHealer &rarr; Памет &rarr; Изчистване на данни</em>) или деинсталирайте приложението.</li>
+      <li><strong>Оттегляне на съгласие:</strong> изключете <strong>Data Flywheel</strong> по всяко време от екрана <strong>„Профил“</strong>, за да спрете незабавно бъдещите качвания в <code>diagnosis_feedback</code> и <code>active_learning_crops</code>, без да се ограничават локалното сканиране и историята. От <strong>„Профил“</strong> можете да оттеглите и приемането на Условията за ползване и Отказа от отговорност.</li>
+      <li><strong>Искане за изтриване на облачни/временни записи:</strong> тъй като приложението няма потребителски акаунти, пишете на <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> с данни за намиране на записа — напр. приблизителна дата и час (<code>dd.MM.yyyy HH:mm:ss</code>), модел на устройството, език или текст от <code>app_feedback</code>. Съответните записи във Firestore (в 90-дневния срок) и в локалната временна папка (в 30-дневния срок) ще бъдат изтрити с потвърждение в срок до <strong>30 дни</strong>.</li>
+      <li><strong>Ограничение за обезличени данни (чл. 11 от GDPR):</strong> след като проверените изрезки от листа или обобщените метрики бъдат откачени от <code>scanId</code>, <code>captureDateTime</code> и <code>deviceModel</code>, те не могат да бъдат свързани с конкретно лице и не подлежат на индивидуално откриване или изтриване.</li>
+      <li><strong>Надзорен орган:</strong> при приложимост на GDPR имате право и на достъп, коригиране, ограничаване и жалба до надзорния орган за защита на личните данни (в България: Комисия за защита на личните данни — КЗЛД, <code>cpdp.bg</code>).</li>
+    </ul>
+
+    <h2>7. Промени и контакт</h2>
+    <p>При промяна на функционалността тази политика може да бъде актуализирана с нова дата на влизане в сила в горната част. За въпроси относно поверителността или искания за изтриване пишете на Иван Киров на <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> или чрез имейла за поддръжка в Google Play Store.</p>
 
     <p class="meta">Вижте също <a href="terms.html?lang=bg">Условията за ползване</a> и <a href="disclaimer.html?lang=bg">Отказа от отговорност (AI и безопасност)</a>. При разминаване между езиковите версии предимство има английският текст, освен ако императивна местна норма не изисква друго.</p>
   </section>
@@ -141,26 +216,54 @@
   <!-- SPANISH -->
   <section class="lang-block" data-lang="es" lang="es">
     <h1>Política de Privacidad — CropHealer</h1>
-    <p class="meta">Vigente desde: 15 de diciembre de 2026 &bull; App ID: <code>com.kirov.crophealer</code> &bull; Desarrollador: Ivan Kirov (Bulgaria, UE) &bull; Contacto: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+    <p class="meta">Vigente desde: 19 de diciembre de 2026 &bull; Versión: 1.0.0 &bull; App ID: <code>com.kirov.crophealer</code> &bull; Desarrollador y responsable: Ivan Kirov (Bulgaria, UE) &bull; Contacto: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
 
-    <h2>1. Información General</h2>
-    <p>CropHealer es una aplicación de reconocimiento de especies vegetales y enfermedades con procesamiento local (offline-first). No requiere cuentas de usuario y no recopila nombres, direcciones de correo electrónico, números de teléfono ni datos precisos de ubicación.</p>
+    <h2>1. Información General y Procesamiento Local</h2>
+    <p>CropHealer es una aplicación de reconocimiento de especies vegetales y enfermedades con procesamiento local (offline-first). No requiere cuentas de usuario y no recopila nombres, correos electrónicos, números de teléfono ni ubicación GPS precisa.</p>
+    <p>El análisis principal de hojas se ejecuta localmente en su dispositivo mediante el modelo estándar de 224px integrado (y, si decide descargarlo bajo demanda mediante Google Play Asset Delivery, el modelo opcional de alta precisión de 384px). El historial guardado (<code>CropGuardHistory/</code>), las preferencias de consentimiento (<code>crophealer_consent_prefs.xml</code>) y el contador diario de envíos (<code>crophealer_telemetry_prefs.xml</code>) se almacenan localmente y están excluidos de la copia de seguridad en la nube de Android.</p>
 
-    <h2>2. Cámara y Procesamiento Local de Imágenes</h2>
-    <p>La aplicación solicita acceso a la cámara y la galería de fotos únicamente para capturar o seleccionar imágenes de hojas con fines de clasificación botánica. Toda la inferencia de redes neuronales se ejecuta localmente en su dispositivo. Las fotos no se suben automáticamente.</p>
+    <h2>2. Cámara, Galería y Telemetría de ONNX Runtime</h2>
+    <p>La aplicación solicita acceso a la cámara y la galería únicamente para capturar o seleccionar imágenes de hojas con fines de clasificación botánica. Las fotos no se suben automáticamente.</p>
+    <div class="callout"><strong>Telemetría Microsoft 1DS desactivada:</strong> CropHealer ejecuta los modelos con ONNX Runtime y configura explícitamente la variable de entorno <code>ORT_DISABLE_TELEMETRY=1</code> para desactivar la telemetría de diagnóstico Microsoft OneDS (1DS). La aplicación no integra analítica de Microsoft ni SDK de informes de fallos de terceros.</div>
 
-    <h2>3. Comentarios de Diagnóstico Opcionales</h2>
-    <p>Los datos se transmiten a nuestra base de datos en la nube (Google Cloud Firestore) únicamente cuando pulsa de forma expresa los botones de comentarios (“Sí” o “No” en un resultado de diagnóstico, o envía un comentario de texto). Al enviarlos, la aplicación transmite:</p>
+    <h2>3. Publicidad, Rastreo y Suscripciones</h2>
+    <p>La versión 1.0.0 <strong>no contiene SDK de publicidad, ni ID de publicidad de Google (<code>AD_ID</code>), ni anuncios personalizados, ni rastreo entre aplicaciones, ni suscripciones de pago</strong>. Si futuras versiones incluyen anuncios, el consentimiento en el EEE y el Reino Unido se gestionará mediante el diálogo certificado de Google (UMP), y esta política se actualizará antes del lanzamiento.</p>
+
+    <h2>4. Comentarios Opcionales en la Nube y Data Flywheel</h2>
+    <p>Durante el escaneo normal no se envía ningún dato a la nube. CropHealer utiliza <strong>Google Cloud Firestore</strong> únicamente para dos mecanismos opcionales iniciados por el usuario:</p>
+
+    <h3>4.1 Data Flywheel opcional (consentimiento opt-in independiente)</h3>
+    <p>Las subidas de Data Flywheel solo se realizan si activa expresamente la casilla opcional Data Flywheel (revocable en cualquier momento en la pantalla de <strong>Perfil</strong>) y valora o corrige un diagnóstico:</p>
     <ul>
-      <li>Diagnósticos técnicos anónimos (etiquetas de planta/afección previstas y corregidas, puntuaciones de confianza, latencia de inferencia, idioma seleccionado, modelo de dispositivo y versión de Android).</li>
-      <li>Un recorte JPEG anonimizado y redimensionado de 384&times;384 píxeles de la hoja escaneada (sin metadatos EXIF de ubicación GPS), utilizado exclusivamente para mejorar la precisión del reconocimiento de enfermedades vegetales.</li>
+      <li><strong>Metadatos de diagnóstico (colección <code>diagnosis_feedback</code>):</strong> <code>scanId</code> (ID basado en marca de tiempo), <code>serverTimestamp</code>, <code>captureTimestampMs</code>, fecha y hora local (<code>captureDateTime</code>, formato <code>dd.MM.yyyy HH:mm:ss</code>), idioma seleccionado (<code>langCode</code>), tipo de comentario (<code>verified_correct</code>, <code>user_corrected</code> o <code>custom_species</code>), etiquetas previstas y corregidas de planta/afección, los 5 principales candidatos de especie y condición con sus probabilidades, probabilidad de planta sana, estado de reconocimiento, nivel de confianza, métricas de entropía y calidad de imagen (desenfoque, brillo, contraste/uniformidad), arquitectura del modelo (<code>mobilenet_v3_large_303</code> o <code>convnext_small_384_303</code>), latencia de inferencia en milisegundos, modelo de dispositivo, versión del SDK de Android y campos de estado/tamaño del recorte.</li>
+      <li><strong>Recorte de hoja (colección <code>active_learning_crops</code>):</strong> se sube <strong>únicamente</strong> con consentimiento Data Flywheel activo cuando marca un diagnóstico como incorrecto/corregido <em>o</em> confirma uno con baja confianza (o probabilidad principal entre <code>0.055</code> y <code>0.65</code>). Límite máximo: <strong>10 recortes por dispositivo al día</strong> y <strong>900,000 bytes</strong> por archivo (JPEG calidad 80). Incluye <code>scanId</code>, <code>serverTimestamp</code>, <code>captureTimestampMs</code>, carpeta de fecha (<code>dayFolder</code>), etiqueta saneada (<code>targetLabel</code>), dimensiones (<code>384&times;384</code>), tipo MIME (<code>image/jpeg</code>), tamaño (<code>cropSizeBytes</code>) y el recorte centrado JPEG de <code>384&times;384</code> (<code>imageBlob</code>). La recodificación aplica solo la orientación y <strong>elimina todos los metadatos EXIF</strong> (incluidos detalles de cámara, fecha y coordenadas GPS).</li>
     </ul>
 
-    <h2>4. Seguridad y Conservación de los Datos</h2>
-    <p>Toda la telemetría opcional se cifra en tránsito mediante HTTPS/TLS y se almacena de forma segura en Google Cloud Firestore con reglas estrictas de acceso de solo escritura. Dado que los envíos son anónimos y no están vinculados a cuentas de usuario, los registros individuales no pueden asociarse a una persona concreta.</p>
+    <h3>4.2 Comentarios de Texto y Plantas Faltantes (colección <code>app_feedback</code>)</h3>
+    <p>Al pulsar expresamente <strong>Enviar</strong> en el formulario de mejoras o de planta faltante, la aplicación envía el texto introducido (<code>feedback</code>), <code>serverTimestamp</code>, <code>captureTimestampMs</code>, <code>captureDateTime</code> (<code>dd.MM.yyyy HH:mm:ss</code>), idioma (<code>langCode</code>) y <code>deviceModel</code>. Este envío es independiente de la casilla Data Flywheel. No incluya datos personales (nombre, dirección, teléfono o correo) en comentarios de texto libre.</p>
 
-    <h2>5. Contacto</h2>
-    <p>Para consultas relacionadas con la privacidad, póngase en contacto con el desarrollador en <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> o mediante el correo electrónico de soporte indicado en la página de Google Play Store.</p>
+    <p>Conforme al RGPD de la UE, los envíos opcionales de Data Flywheel y los comentarios enviados expresamente se basan en su consentimiento voluntario (artículo 6(1)(a) RGPD) y se tratan exclusivamente para evaluar y mejorar la precisión del reconocimiento vegetal.</p>
+
+    <h2>5. Seguridad, Infraestructura y Plazo de Conservación</h2>
+    <p>Todos los comentarios opcionales y envíos de Data Flywheel se cifran en tránsito mediante HTTPS/TLS y se almacenan en Google Cloud Firestore con reglas estrictas de <strong>solo escritura</strong> (sin acceso público de lectura). Google actúa como encargado del tratamiento para Firestore; las transferencias aplicables se rigen por las cláusulas contractuales estándar de Google.</p>
+    <p>Firestore funciona únicamente como <strong>bandeja temporal (staging inbox)</strong> con el siguiente calendario de conservación:</p>
+    <ul>
+      <li><strong>En la nube (Google Cloud Firestore — <code>active_learning_crops</code>, <code>diagnosis_feedback</code>, <code>app_feedback</code>):</strong> <strong>hasta 90 días</strong> desde el envío, o eliminación anterior tras su descarga y verificación local.</li>
+      <li><strong>Bandeja local privada (staging):</strong> los registros sin procesar se conservan localmente <strong>hasta 30 días tras su descarga</strong> para filtrado, deduplicación y revisión. Las imágenes no vegetales, borrosas o potencialmente sensibles (p. ej., rostros o texto) se ponen en cuarentena y se eliminan de forma permanente sin incorporarse a ningún conjunto de datos.</li>
+      <li><strong>Resultados desidentificados a largo plazo:</strong> solo se conservan recortes de hojas verificados manualmente (desvinculados de <code>scanId</code>, <code>captureDateTime</code> y <code>deviceModel</code>), métricas agregadas de error y notas no personales sobre fallos o mejoras.</li>
+    </ul>
+
+    <h2>6. Procedimiento de Eliminación y Sus Derechos</h2>
+    <ul>
+      <li><strong>Datos locales en su dispositivo:</strong> elimine escaneos individuales o todo el historial en la pantalla <strong>Historial</strong>, borre el almacenamiento en Ajustes de Android (<em>Aplicaciones &rarr; CropHealer &rarr; Almacenamiento &rarr; Borrar datos</em>) o desinstale la aplicación.</li>
+      <li><strong>Retirar el consentimiento:</strong> desactive <strong>Data Flywheel</strong> en cualquier momento desde la pantalla de <strong>Perfil</strong> para detener de inmediato futuras subidas a <code>diagnosis_feedback</code> y <code>active_learning_crops</code> sin afectar el escaneo local ni el historial. También puede retirar la aceptación de los Términos y del Aviso Legal en <strong>Perfil</strong>.</li>
+      <li><strong>Solicitar eliminación en la nube o bandeja temporal:</strong> al no existir cuentas de usuario, escriba a <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> indicando datos que ayuden a localizar su envío (fecha y hora aproximadas <code>dd.MM.yyyy HH:mm:ss</code>, modelo de dispositivo, idioma o texto de <code>app_feedback</code>). Los registros coincidentes en Firestore (ventana de 90 días) y en la bandeja local (ventana de 30 días) se eliminarán con confirmación en un plazo máximo de <strong>30 días</strong>.</li>
+      <li><strong>Límite para datos desidentificados (artículo 11 RGPD):</strong> una vez que los recortes verificados o métricas agregadas se desvinculan de <code>scanId</code>, <code>captureDateTime</code> y <code>deviceModel</code>, ya no pueden asociarse a una persona concreta ni recuperarse o eliminarse individualmente.</li>
+      <li><strong>Autoridad de control:</strong> cuando sea aplicable el RGPD, también puede ejercer derechos de acceso, rectificación o limitación y presentar una reclamación ante la autoridad competente (en Bulgaria: Comisión para la Protección de Datos Personales — CPDP, <code>cpdp.bg</code>).</li>
+    </ul>
+
+    <h2>7. Cambios y Contacto</h2>
+    <p>Podemos actualizar esta Política de Privacidad cuando la aplicación evolucione, actualizando la fecha de vigencia en la parte superior. Para consultas de privacidad o solicitudes de eliminación, contacte con Ivan Kirov en <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> o mediante el correo de soporte de Google Play Store.</p>
 
     <p class="meta">Consulte también nuestros <a href="terms.html?lang=es">Términos de Uso</a> y el <a href="disclaimer.html?lang=es">Aviso Legal de IA y Seguridad</a>. En caso de discrepancia entre versiones lingüísticas, prevalece el texto en inglés salvo norma imperativa local en contrario.</p>
   </section>
@@ -168,26 +271,54 @@
   <!-- CHINESE (SIMPLIFIED) -->
   <section class="lang-block" data-lang="zh" lang="zh-Hans">
     <h1>隐私政策 — CropHealer</h1>
-    <p class="meta">生效日期：2026年12月15日 &bull; App ID：<code>com.kirov.crophealer</code> &bull; 开发者：Ivan Kirov（保加利亚，欧盟） &bull; 联系方式：<a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+    <p class="meta">生效日期：2026年12月19日 &bull; 版本：1.0.0 &bull; App ID：<code>com.kirov.crophealer</code> &bull; 开发者与数据控制者：Ivan Kirov（保加利亚，欧盟） &bull; 联系方式：<a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
 
-    <h2>1. 概述</h2>
-    <p>CropHealer 是一款以离线本地处理为核心的植物物种与病害识别应用。我们不要求注册用户账户，也不收集姓名、电子邮箱地址、电话号码或精确位置信息。</p>
+    <h2>1. 概述与本地处理</h2>
+    <p>CropHealer 是一款以离线本地处理为核心（offline-first）的植物物种与病害识别应用。我们不要求注册用户账户，也不收集姓名、电子邮箱、电话号码或精确 GPS 位置信息。</p>
+    <p>核心叶片分析在您的设备本地运行，使用内置的 224px 标准模型（以及通过 Google Play Asset Delivery 按需下载的可选 384px 高精度模型）。扫描历史记录（<code>CropGuardHistory/</code>）、同意设置（<code>crophealer_consent_prefs.xml</code>）以及每日上传计数（<code>crophealer_telemetry_prefs.xml</code>）均保存在本地，并已从 Android 云备份中排除。</p>
 
-    <h2>2. 相机与本地图像处理</h2>
-    <p>本应用请求访问您的设备相机和相册，仅用于拍摄或选择叶片照片以进行植物分类。所有神经网络推理均在您的设备本地运行，照片不会自动上传至外部服务器。</p>
+    <h2>2. 相机、相册与 ONNX Runtime 遥测</h2>
+    <p>本应用仅在您拍摄或选择叶片照片进行植物分类时请求访问相机与相册。照片不会自动上传至外部服务器。</p>
+    <div class="callout"><strong>已禁用 Microsoft 1DS 遥测：</strong>CropHealer 使用 ONNX Runtime 执行推理，并显式设置环境变量 <code>ORT_DISABLE_TELEMETRY=1</code>，以禁用 Microsoft OneDS（1DS）诊断遥测。本应用未集成 Microsoft 分析或第三方崩溃报告 SDK。</div>
 
-    <h2>3. 可选诊断反馈</h2>
-    <p>仅当您明确点击反馈按钮（在诊断结果页面点击“是”或“否”，或提交文本反馈）时，数据才会传输至我们的云端数据库（Google Cloud Firestore）。提交时，本应用会发送：</p>
+    <h2>3. 广告、追踪与订阅</h2>
+    <p>1.0.0 版本<strong>不包含任何广告 SDK、Google 广告 ID（<code>AD_ID</code>）、个性化广告、跨应用追踪或付费订阅</strong>。若未来版本引入广告，欧洲经济区和英国用户的广告同意将通过 Google 认证的同意弹窗（UMP）管理，本隐私政策也将在发布前提前更新。</p>
+
+    <h2>4. 可选云端反馈与 Data Flywheel</h2>
+    <p>正常扫描不会向云端发送任何数据。CropHealer 仅通过 <strong>Google Cloud Firestore</strong> 提供以下两种可选且由用户主动触发的反馈机制：</p>
+
+    <h3>4.1 可选 Data Flywheel（独立勾选同意）</h3>
+    <p>仅当您明确勾选可选的 Data Flywheel 同意选项（可随时在<strong>“个人资料”</strong>页面更改或撤回）并对诊断结果进行评价或纠正时，才会上传：</p>
     <ul>
-      <li>匿名技术诊断信息（预测与修正后的植物/病害标签、置信度分数、推理耗时、所选语言、设备型号及 Android 系统版本）。</li>
-      <li>经过缩放和匿名化处理的 384&times;384 像素叶片 JPEG 裁剪图（不含 EXIF GPS 位置元数据），仅用于提高植物病害识别准确率。</li>
+      <li><strong>诊断元数据（<code>diagnosis_feedback</code> 集合）：</strong><code>scanId</code>（基于时间戳的 ID）、<code>serverTimestamp</code>、<code>captureTimestampMs</code>、本地日期与时间（<code>captureDateTime</code>，格式 <code>dd.MM.yyyy HH:mm:ss</code>）、所选语言（<code>langCode</code>）、反馈类型（<code>verified_correct</code>、<code>user_corrected</code> 或 <code>custom_species</code>）、预测及修正后的植物/病害标签、前 5 名植物与病害候选及概率、健康概率、识别状态、置信度等级、熵指标、图像质量指标（模糊度、亮度、对比度/均匀性）、模型架构（<code>mobilenet_v3_large_303</code> 或 <code>convnext_small_384_303</code>）、推理耗时（毫秒）、设备型号、Android SDK 版本以及裁剪图上传状态/大小信息。</li>
+      <li><strong>叶片裁剪图（<code>active_learning_crops</code> 集合）：</strong><strong>仅当</strong> Data Flywheel 同意处于开启状态，且您将诊断标记为错误/已纠正，<em>或</em>确认置信度较低（或主病害概率介于 <code>0.055</code> 至 <code>0.65</code> 之间）的结果时才会上传。每台设备每天最多上传 <strong>10 张</strong>，单张上限为 <strong>900,000 字节</strong>（JPEG 质量 80）。每条记录包含 <code>scanId</code>、<code>serverTimestamp</code>、<code>captureTimestampMs</code>、日期目录（<code>dayFolder</code>）、过滤后的目标标签（<code>targetLabel</code>）、尺寸（<code>384&times;384</code>）、MIME 类型（<code>image/jpeg</code>）、字节大小（<code>cropSizeBytes</code>）以及居中裁剪的 <code>384&times;384</code> JPEG 图像（<code>imageBlob</code>）。重新编码仅保留方向并<strong>清除全部 EXIF 元数据</strong>（包括相机信息、拍摄标签与 GPS 坐标）。</li>
     </ul>
 
-    <h2>4. 数据安全与保留</h2>
-    <p>所有可选反馈数据在传输过程中均通过 HTTPS/TLS 加密，并安全存储于配置了严格仅写入访问规则（无公开读取权限）的 Google Cloud Firestore 中。由于提交内容为匿名数据且未关联任何用户账户，单条记录无法回溯至特定个人。</p>
+    <h3>4.2 文本反馈与缺失植物报告（<code>app_feedback</code> 集合）</h3>
+    <p>当您在改进建议或缺失植物表单中明确点击<strong>“发送”</strong>时，应用会发送您输入的文本（<code>feedback</code>）、<code>serverTimestamp</code>、<code>captureTimestampMs</code>、<code>captureDateTime</code>（<code>dd.MM.yyyy HH:mm:ss</code>）、所选语言（<code>langCode</code>）及 <code>deviceModel</code>。此主动提交独立于 Data Flywheel 开关。请勿在自由文本中填写个人身份信息（姓名、地址、电话或邮箱）。</p>
 
-    <h2>5. 联系方式</h2>
-    <p>如有隐私相关问题，请通过 <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> 或 Google Play 商店页面上列出的支持邮箱联系开发者。</p>
+    <p>根据欧盟《通用数据保护条例》（GDPR），可选 Data Flywheel 上传及主动提交的反馈基于您的自愿同意（GDPR 第 6(1)(a) 条）进行处理，仅用于评估与提升植物物种及病害识别准确率。</p>
+
+    <h2>5. 安全措施、基础设施与保留期限</h2>
+    <p>所有可选反馈与 Data Flywheel 提交均通过 HTTPS/TLS 加密传输，并存储于配置了严格<strong>仅写入</strong>客户端规则（无公开读取权限）的 Google Cloud Firestore 中。Google 作为 Firestore 的云端数据处理者，相关跨境传输（如适用）受 Google 标准合同保障条款约束。</p>
+    <p>Firestore 仅作为<strong>临时暂存收件箱（staging inbox）</strong>使用，具体保留期限如下：</p>
+    <ul>
+      <li><strong>云端（Google Cloud Firestore — <code>active_learning_crops</code>、<code>diagnosis_feedback</code>、<code>app_feedback</code>）：</strong>自提交起保留<strong>最长 90 天</strong>，或在本地拉取并校验完成后提前删除。</li>
+      <li><strong>私有本地暂存区：</strong>拉取的原始记录在本地保留<strong>最长 30 天</strong>用于筛选、去重和人工审核。任何误传的非植物、模糊或可能含敏感信息的图像（如人脸或文字）将被隔离并永久删除，不会进入任何数据集。</li>
+      <li><strong>长期去标识化结果：</strong>仅长期保留经人工核验的叶片裁剪图（已与 <code>scanId</code>、<code>captureDateTime</code> 及 <code>deviceModel</code> 剥离）、聚合错误统计以及不含个人信息的缺陷/功能笔记，用于改进后续版本模型。</li>
+    </ul>
+
+    <h2>6. 数据删除流程与您的权利</h2>
+    <ul>
+      <li><strong>设备本地数据：</strong>可在<strong>“历史记录”</strong>页面删除单条或全部扫描记录，或在 Android 系统设置中清除数据（<em>应用 &rarr; CropHealer &rarr; 存储 &rarr; 清除数据</em>），或直接卸载应用。</li>
+      <li><strong>撤回同意：</strong>可随时在<strong>“个人资料”</strong>页面关闭 <strong>Data Flywheel</strong>，立即停止未来的 <code>diagnosis_feedback</code> 与 <code>active_learning_crops</code> 上传，且不影响本地扫描与历史记录。您也可在“个人资料”页面撤回对使用条款与免责声明的接受。</li>
+      <li><strong>申请删除云端或暂存记录：</strong>由于本应用没有用户账户，请发送邮件至 <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> 并提供便于定位提交记录的信息（如大致日期与时间 <code>dd.MM.yyyy HH:mm:ss</code>、设备型号、所选语言或 <code>app_feedback</code> 文本内容）。Firestore（90 天窗口内）及本地暂存区（30 天窗口内）中的匹配记录将被删除，我们将在 <strong>30 天内</strong>回复确认。</li>
+      <li><strong>去标识化数据限制（GDPR 第 11 条）：</strong>已核验的叶片裁剪图或聚合指标一旦与 <code>scanId</code>、<code>captureDateTime</code> 及 <code>deviceModel</code> 剥离，即无法关联至特定个人，因而无法单独检索或删除。</li>
+      <li><strong>监管机构权利：</strong>在适用 GDPR 时，您还有权要求访问、更正、限制处理，或向当地数据保护监管机构投诉（保加利亚为个人数据保护委员会 CPDP，<code>cpdp.bg</code>）。</li>
+    </ul>
+
+    <h2>7. 政策变更与联系方式</h2>
+    <p>我们可能随应用功能更新修订本隐私政策，新版本生效日期将更新于页面顶部。如有隐私咨询或删除请求，请联系 Ivan Kirov：<a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a>，或通过 Google Play 商店页面列出的支持邮箱联系。</p>
 
     <p class="meta">另请参阅<a href="terms.html?lang=zh">使用条款</a>与<a href="disclaimer.html?lang=zh">AI 与安全免责声明</a>。如各语言版本存在差异，除非强制性当地法律另有规定，以英文版本为准。</p>
   </section>
@@ -195,26 +326,54 @@
   <!-- SANSKRIT -->
   <section class="lang-block" data-lang="sa" lang="sa">
     <h1>गोपनीयतानीतिः — CropHealer</h1>
-    <p class="meta">प्रवर्तनतिथिः: १५ दिसम्बर २०२६ &bull; App ID: <code>com.kirov.crophealer</code> &bull; निर्माता: Ivan Kirov (बल्गेरिया, यूरोपीयसङ्घः) &bull; सम्पर्कः: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
+    <p class="meta">प्रवर्तनतिथिः: १९ दिसम्बर २०२६ &bull; संस्करणम्: 1.0.0 &bull; App ID: <code>com.kirov.crophealer</code> &bull; निर्माता दत्तांशनियन्ता च: Ivan Kirov (बल्गेरिया, यूरोपीयसङ्घः) &bull; सम्पर्कः: <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a></p>
 
-    <h2>१. सामान्यपरिचयः</h2>
-    <p>CropHealer इत्येषः स्थानीयप्रक्रियाधारितः सस्यजाति-रोगपरिचयप्रयोगः अस्ति। अस्मिन् उपयोगकर्ताखातायाः आवश्यकता नास्ति; नाम, ईमेल्-सङ्केतः, दूरभाषसङ्ख्या, सटीकस्थानदत्तांशः वा न सङ्गृह्यते।</p>
+    <h2>१. सामान्यपरिचयः स्थानीयप्रक्रिया च</h2>
+    <p>CropHealer इत्येषः स्थानीयप्रक्रियाधारितः (offline-first) सस्यजाति-रोगपरिचयप्रयोगः अस्ति। अस्मिन् उपयोगकर्ताखातायाः आवश्यकता नास्ति; नाम, ईमेल्-सङ्केतः, दूरभाषसङ्ख्या, सटीक-GPS-स्थानदत्तांशः वा न सङ्गृह्यते।</p>
+    <p>मुख्यं पर्णपरीक्षणं भवतः यन्त्रे एव अन्तर्निर्मितेन 224px मानकप्रतिरूपेण (तथा Google Play Asset Delivery द्वारा ऐच्छिकेन 384px उच्चसूक्ष्मप्रतिरूपेण च) स्थानीयरूपेण चलति। रक्षितः इतिहासः (<code>CropGuardHistory/</code>), सहमतिविकल्पाः (<code>crophealer_consent_prefs.xml</code>), दैनिकप्रेषणगणकश्च (<code>crophealer_telemetry_prefs.xml</code>) स्थानीयरूपेण रक्ष्यन्ते तथा Android मेघसङ्ग्रहात् बहिष्कृताः सन्ति।</p>
 
-    <h2>२. छायाचित्रग्राही स्थानीयचित्रप्रक्रिया च</h2>
-    <p>अयं प्रयोगः केवलं वनस्पतिवर्गीकरणाय पर्णचित्राणि ग्रहीतुं चेतुं वा भवतः यन्त्रस्य छायाचित्रग्राहिणः चित्रसङ्ग्रहस्य च अनुमतिं याचते। सर्वा तन्त्रिकाजालगणना भवतः यन्त्रे एव स्थानीयरूपेण भवति। चित्राणि स्वयमेव न प्रेष्यन्ते।</p>
+    <h2>२. छायाचित्रग्राही, चित्रसङ्ग्रहः ONNX Runtime टेलीमेट्री च</h2>
+    <p>अयं प्रयोगः केवलं वनस्पतिवर्गीकरणाय पर्णचित्राणि ग्रहीतुं चेतुं वा छायाचित्रग्राहिणः चित्रसङ्ग्रहस्य च अनुमतिं याचते। चित्राणि स्वयमेव न प्रेष्यन्ते।</p>
+    <div class="callout"><strong>निरुद्धा Microsoft 1DS टेलीमेट्री:</strong> CropHealer इत्येतत् ONNX Runtime माध्यमेन गणनां करोति तथा Microsoft OneDS (1DS) निदान-टेलीमेट्रीं निरोद्धुं <code>ORT_DISABLE_TELEMETRY=1</code> इति पर्यावरणचरं स्पष्टतया स्थापयति। अस्मिन् प्रयोगे Microsoft विश्लेषणं वा बाह्यदोष-प्रतिवेदन-SDK नास्ति।</div>
 
-    <h2>३. ऐच्छिकी निदानप्रतिपुष्टिः</h2>
-    <p>दत्तांशः केवलं तदा एव अस्माकं मेघदत्तांशकोशे (Google Cloud Firestore) प्रेष्यते यदा भवान् स्पष्टरूपेण प्रतिपुष्टिबटनं (“आम्” वा “न” निदानपरिणामे) नुदति अथवा लिखितप्रतिपुष्टिं प्रेषयति। प्रेषणे प्रयोगः एतत् प्रेषयति:</p>
+    <h2>३. विज्ञापनानि, अनुसरणं सदस्यताश्च</h2>
+    <p>१.०.० संस्करणे <strong>विज्ञापन-SDK, Google विज्ञापनपरिचयः (<code>AD_ID</code>), व्यक्तिगतविज्ञापनानि, प्रयोगान्तरानुसरणं, शुल्कयुक्ताः सदस्यताः वा न सन्ति</strong>। भविष्यत्संस्करणेषु विज्ञापनं योज्यते चेत्, यूरोपीयक्षेत्रे (EEA/UK) सहमतिः Google UMP माध्यमेन प्रबध्यते, इयं नीतिश्च पूर्वमेव परिष्क्रियते।</p>
+
+    <h2>४. ऐच्छिकी मेघप्रतिपुष्टिः Data Flywheel च</h2>
+    <p>सामान्यपरीक्षणकाले कोऽपि दत्तांशः मेघे न प्रेष्यते। CropHealer केवलं द्वाभ्याम् ऐच्छिकाभ्याम् उपयोगकर्ता-प्रारब्धाभ्यां मार्गाभ्यां <strong>Google Cloud Firestore</strong> प्रयुङ्क्ते:</p>
+
+    <h3>४.१ ऐच्छिकं Data Flywheel (पृथक् स्वैच्छिकसहमतिः)</h3>
+    <p>Data Flywheel प्रेषणं केवलं तदा एव भवति यदा भवान् पृथक् Data Flywheel सहमतिविकल्पं स्पष्टतया स्वीकरोति (<strong>प्रोफाइल्</strong>-पृष्ठे कदापि परिवर्तयितुं प्रत्याहर्तुं वा शक्यते) निदानपरिणामं च परीक्षते संशोधयति वा:</p>
     <ul>
-      <li>अनामिकं तकनीकीनिदानविवरणम् (अनुमानित-संशोधितसस्यरोगनामानि, विश्वासप्रतिशतानि, गणनासमयः, चिता भाषा, यन्त्रप्रकारः, Android संस्करणं च)।</li>
-      <li>परीक्षितपर्णस्य EXIF GPS स्थानविवरणरहितं 384&times;384 पिक्सेल्-परिमितम् अनामिकं JPEG चित्रांशः, यः केवलं सस्यरोगपरिचयशुद्धतावर्धनाय उपयुज्यते।</li>
+      <li><strong>निदानविवरणानि (<code>diagnosis_feedback</code> सङ्ग्रहः):</strong> <code>scanId</code>, <code>serverTimestamp</code>, <code>captureTimestampMs</code>, स्थानीयतिथि-समयः (<code>captureDateTime</code>, स्वरूपं <code>dd.MM.yyyy HH:mm:ss</code>), चिता भाषा (<code>langCode</code>), प्रतिपुष्टिप्रकारः (<code>verified_correct</code>, <code>user_corrected</code>, <code>custom_species</code> वा), अनुमानित-संशोधितनामानि, शीर्ष-५ सस्य-रोगप्रत्याशिनः सम्भावनाभिः सह, स्वस्थसम्भावना, परिचयस्थितिः, विश्वासस्तरः, एण्ट्रोपी-गुणवत्तामानकानि, प्रतिरूपसंरचना (<code>mobilenet_v3_large_303</code> वा <code>convnext_small_384_303</code>), गणनासमयः, यन्त्रप्रकारः, Android SDK संस्करणं, चित्रप्रेषणस्थितिः च।</li>
+      <li><strong>पर्णचित्रांशः (<code>active_learning_crops</code> सङ्ग्रहः):</strong> केवलं Data Flywheel सहमतौ सत्यां यदा भवान् निदानम् अशुद्धं संशोधितं वा सूचयति, <em>अथवा</em> अल्पविश्वासयुक्तं परिणामं (प्राथमिकसम्भावना <code>0.055</code> तः <code>0.65</code> पर्यन्तम्) प्रमाणयति। सीमा प्रतिदिनं प्रतियन्त्रम् अधिकतमं <strong>१० चित्राणि</strong> तथा <strong>900,000 बैट्स्</strong> (JPEG गुणवत्ता 80) अस्ति। लेखे <code>scanId</code>, <code>serverTimestamp</code>, <code>captureTimestampMs</code>, तिथिपुटिका (<code>dayFolder</code>), शोधितनाम (<code>targetLabel</code>), परिमाणं (<code>384&times;384</code>), MIME प्रकारः (<code>image/jpeg</code>), आकारः (<code>cropSizeBytes</code>), केन्द्रतः कर्तितं <code>384&times;384</code> JPEG चित्रं (<code>imageBlob</code>) च भवन्ति। पुनःसङ्केतने केवलं दिशा रक्ष्यते, <strong>सर्वे EXIF मेटाडेटा</strong> (छायाचित्रग्राही-तिथि-GPS विवरणादयः) अपसार्यन्ते।</li>
     </ul>
 
-    <h2>४. दत्तांशसुरक्षा संरक्षणं च</h2>
-    <p>सर्वः ऐच्छिकदत्तांशः प्रेषणकाले HTTPS/TLS द्वारा गोपितः भवति तथा केवललेखनानुमतिनियमेन (सार्वजनिकपठनानुमतिं विना) Google Cloud Firestore मध्ये सुरक्षिततया रक्ष्यते। यतः प्रेषितानि विवरणानि अनामिकानि उपयोगकर्ताखातासम्बद्धानि च न सन्ति, अतः व्यक्तिगतलेखः केनचिद् विशिष्टव्यक्तिना सह न सम्बध्यते।</p>
+    <h3>४.२ लिखितप्रतिपुष्टिः लुप्तसस्यसूचना च (<code>app_feedback</code> सङ्ग्रहः)</h3>
+    <p>सुधारप्रपत्रे वा लुप्तसस्यप्रपत्रे स्पष्टतया <strong>प्रेषयतु</strong> नुदने सति, लिखितपाठः (<code>feedback</code>), <code>serverTimestamp</code>, <code>captureTimestampMs</code>, <code>captureDateTime</code> (<code>dd.MM.yyyy HH:mm:ss</code>), चिता भाषा (<code>langCode</code>), <code>deviceModel</code> च प्रेष्यन्ते। एतत् Data Flywheel विकल्पात् स्वतन्त्रं वर्तते। कृपया लिखितपाठे व्यक्तिगतविवरणं (नाम, सङ्केतः, दूरभाषसङ्ख्या, ईमेल् वा) मा लिखतु।</p>
 
-    <h2>५. सम्पर्कः</h2>
-    <p>गोपनीयताविषयकप्रश्नेभ्यः <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> इत्यत्र अथवा Google Play Store पृष्ठे उल्लिखिते सहायता-ईमेल्-सङ्केते निर्मातारं सम्पर्कयतु।</p>
+    <p>यूरोपीयसङ्घस्य GDPR विधेरनुसारम् ऐच्छिकं Data Flywheel प्रेषणं लिखितप्रतिपुष्टिश्च भवतः स्वैच्छिकसहमत्या (GDPR धारा 6(1)(a)) केवलं प्रतिरूपशुद्धतावर्धनाय संसाध्यन्ते।</p>
+
+    <h2>५. सुरक्षा, आधारसंरचना संरक्षणकालश्च</h2>
+    <p>सर्वः ऐच्छिकदत्तांशः प्रेषणकाले HTTPS/TLS द्वारा गोपितः भवति तथा केवललेखनानुमतिनियमेन (सार्वजनिकपठनानुमतिं विना) Google Cloud Firestore मध्ये रक्ष्यते। Firestore मध्ये Google संसाधकत्वेन कार्यं करोति।</p>
+    <p>Firestore केवलम् <strong>अस्थायी प्रविष्टिसङ्ग्रहः</strong> (staging inbox) रूपेण अधोनिर्दिष्टेन संरक्षणक्रमेण उपयुज्यते:</p>
+    <ul>
+      <li><strong>मेघसङ्ग्रहे (Google Cloud Firestore — <code>active_learning_crops</code>, <code>diagnosis_feedback</code>, <code>app_feedback</code>):</strong> प्रेषणात् <strong>९० दिवसाः यावत्</strong>, अथवा स्थानीयरूपेण आनीय परीक्षणानन्तरं ततः पूर्वमेव विलोपनम्।</li>
+      <li><strong>वैयक्तिकस्थानीयसङ्ग्रहे:</strong> आनीतानि मूलविवरणानि शोधनाय पुनरावृत्तिनिरोधाय परीक्षणाय च <strong>३० दिवसाः यावत्</strong> रक्ष्यन्ते। अवनस्पति-चित्राणि, अस्पष्टानि वा संवेदनशीलानि चित्राणि (यथा मुखं पाठो वा) पृथक्कृत्य स्थायीरूपेण विलोप्यन्ते।</li>
+      <li><strong>दीर्घकालीनम् अनामिकफलम्:</strong> केवलं हस्तपरीक्षितानि पर्णचित्राणि (<code>scanId</code>, <code>captureDateTime</code>, <code>deviceModel</code> इत्येतेभ्यः वियुक्तानि), समष्टिरूपाः त्रुटिसङ्ख्यिकाः, अव्यक्तिगतदोषाभिलेखाश्च प्रतिरूपसुधारणाय दीर्घकालं रक्ष्यन्ते।</li>
+    </ul>
+
+    <h2>६. दत्तांशविलोपनप्रक्रिया भवतः अधिकाराश्च</h2>
+    <ul>
+      <li><strong>यन्त्रे स्थितः स्थानीयदत्तांशः:</strong> <strong>इतिहास</strong>-पृष्ठे एकम् वा सर्वाणि चित्राणि विलोपयतु, Android विन्यस्तौ दत्तांशं शुद्धीकरोतु (<em>Apps &rarr; CropHealer &rarr; Storage &rarr; Clear data</em>), अथवा प्रयोगं विसृजतु।</li>
+      <li><strong>सहमतिप्रत्याहारः:</strong> <strong>प्रोफाइल्</strong>-पृष्ठे कदापि <strong>Data Flywheel</strong> निष्क्रियं कर्तुं शक्यते, येन स्थानीयपरीक्षणम् इतिहासं वा अबाधमानं भविष्यत्कालीनं <code>diagnosis_feedback</code> तथा <code>active_learning_crops</code> प्रेषणं तत्क्षणं विरमति। प्रोफाइल्-पृष्ठे उपयोगनियमानां सुरक्षा-अस्वीकरणस्य च स्वीकृतिः अपि प्रत्याहर्तुं शक्यते।</li>
+      <li><strong>मेघदत्तांशविलोपनयाचना:</strong> अस्मिन् प्रयोगे उपयोगकर्ताखाता नास्ति; अतः <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> इत्यत्र अनुमानिततिथि-समयः (<code>dd.MM.yyyy HH:mm:ss</code>), यन्त्रप्रकारः, भाषा, वा <code>app_feedback</code> पाठः इत्यादीनि सहायकविवरणानि प्रेषयतु। Firestore (९० दिवसावधौ) स्थानीयसङ्ग्रहे (३० दिवसावधौ) च लब्धाः लेखाः विलोप्यन्ते तथा <strong>३० दिवसान्तरे</strong> पुष्टिः दीयते।</li>
+      <li><strong>अनामिकदत्तांशसीमा (GDPR धारा 11):</strong> एकवारं परीक्षितानि पर्णचित्राणि समष्टिसङ्ख्यिका वा <code>scanId</code>, <code>captureDateTime</code>, <code>deviceModel</code> इत्येतेभ्यः वियुक्तानि स्युः चेत्, ते व्यक्तिना सह सम्बद्धाः कर्तुं व्यक्तिगततया विलोपयितुं वा न शक्यन्ते।</li>
+      <li><strong>नियन्त्रकप्राधिकरणम्:</strong> GDPR प्रयुज्यते चेत् भवतः प्रवेश-संशोधन-सीमीकरणाधिकाराः सन्ति तथा स्थानीयदत्तांशरक्षाप्राधिकरणे (बल्गेरियायां: CPDP, <code>cpdp.bg</code>) आवेदनाधिकारः अपि अस्ति।</li>
+    </ul>
+
+    <h2>७. परिवर्तनं सम्पर्कश्च</h2>
+    <p>प्रयोगस्य विकासानुसारम् इयं नीतिः परिष्कर्तुं शक्यते; नूतना प्रवर्तनतिथिः उपरि दर्श्यते। गोपनीयताविषयकप्रश्नेभ्यः विलोपनयाचनायै च Ivan Kirov इत्येनं <a href="mailto:kirov.i.ivan@gmail.com">kirov.i.ivan@gmail.com</a> इत्यत्र अथवा Google Play Store पृष्ठस्य सहायता-ईमेल्-सङ्केते सम्पर्कयतु।</p>
 
     <p class="meta"><a href="terms.html?lang=sa">उपयोगनियमाः</a> तथा <a href="disclaimer.html?lang=sa">कृत्रिमबुद्धि-सुरक्षा-अस्वीकरणम्</a> अपि पश्यतु। भाषाभेदे सति, अनिवार्यस्थानीयविधिं विहाय, आङ्ग्लपाठः एव प्रामाणिकः भविष्यति।</p>
   </section>
